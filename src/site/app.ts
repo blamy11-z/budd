@@ -5,7 +5,7 @@ import { DEFAULT_TARGET, MAX_TARGET, MIN_TARGET, readLesson, type Lesson, type L
 import { replayLesson } from '../listen/replay.ts'
 import type { Listening, ListenOptions } from '../listen/session.ts'
 import type { BrowserModels } from '../listen/browser-models.ts'
-import { Bell, ding } from './bell.ts'
+import { Bell, calm, ding } from './bell.ts'
 import { clock, fillList, middle } from './list.ts'
 
 const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<T>(s)!
@@ -20,13 +20,19 @@ let listening: Listening | null = null
 let source: Source = { kind: 'mic' }
 /** Everything that finishes late checks this number, so a cancelled start cannot come back. */
 let run = 0
+let current: View = 'start'
 
-function view(name: View): void {
-  document.body.dataset.view = name
+/** One view fades into the next. The page knows the new view at once, only the picture follows a frame later. */
+function view(name: View, first = false): void {
+  current = name
+  const change = () => { document.body.dataset.view = name; scrollTo(0, 0) }
+  if (first || calm || !document.startViewTransition) change()
+  else { const t = document.startViewTransition(change); for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {}) }
+  // A sample opened by its address: after it the address is the plain page again, so a reload does not play it.
+  if (name !== 'live' && name !== 'load' && location.search) history.replaceState(null, '', location.pathname)
   document.title = name === 'live' ? 'Listening · Budd' : name === 'report' ? 'The list · Budd' : 'Class screen · Budd'
   if (name !== 'live') { void awake?.release().catch(() => {}); awake = null; if (document.fullscreenElement) void document.exitFullscreen() }
   if (name === 'start') $('.mode').textContent = ''
-  scrollTo(0, 0)
 }
 
 // ---- the class screen
@@ -61,6 +67,14 @@ function draw(): void {
   drawing = requestAnimationFrame(draw)
 }
 
+/** The next question can start while the last line is still on the screen: the old one fades, the new one starts from nothing. */
+function fadeLine(): void {
+  if (calm) return
+  const old = line.cloneNode() as HTMLElement
+  line.after(old)
+  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out' }).onfinish = () => old.remove()
+}
+
 function phase(name: 'idle' | 'holding' | 'open' | 'held' | 'short'): void {
   if (live.dataset.phase === name) return
   live.dataset.phase = name
@@ -77,6 +91,7 @@ function render(state: LiveState): void {
   if (q) {
     clearTimeout(clears)
     if (q.id !== shown) {
+      if (shown !== null || live.dataset.phase === 'held' || live.dataset.phase === 'short') fadeLine()
       shown = q.id
       const words = settings.words && q.text ? q.text.replace(/^"+|"+$/g, '') : 'Think about it.'
       write(words, words.length > 38)
@@ -117,6 +132,7 @@ function caption(lesson: Lesson, now: number): void {
 let awake: WakeLockSentinel | null = null
 async function enter(mode: string): Promise<void> {
   $('.mode').textContent = mode
+  dropped = false
   live.classList.toggle('dark', settings.dark)
   shown = null
   count = null
@@ -150,7 +166,7 @@ function playSample(id: string, from = 0): void {
   source = { kind: 'sample', id }
   speed.hidden = false
   speed.textContent = pace === 1 ? 'Twice as fast' : 'Normal speed'
-  if (document.body.dataset.view !== 'live' || !from) void enter(`Sample: ${lesson.title}`)
+  if (current !== 'live' || !from) void enter(`Sample: ${lesson.title}`)
   const before = listening
   listening = null
   void before?.stop()
@@ -168,13 +184,15 @@ async function ready(mine: number): Promise<BrowserModels | null> {
   const text = $('#loaded'), bar = $('.load .track i')
   text.textContent = 'Starting the speech model.'
   bar.style.transform = 'scaleX(0)'
+  let far = 0
   const { loadModels } = await import('../listen/browser-models.ts')
   const loaded = await loadModels({
     onProgress: (now, total) => {
       if (mine !== run || total < 2e7) return // small files arrive first, the counter starts with the model itself
-      const mb = (n: number) => Math.round(n / 1048576)
-      text.textContent = now < total ? `${mb(now)} of ${mb(total)} MB. Once, then this browser keeps it.` : 'Warming up. A few seconds more.'
-      bar.style.transform = `scaleX(${now / total})`
+      // The parts announce their size one after another, so the total grows. The line only ever goes forward.
+      far = Math.max(far, Math.min(1, now / Math.max(total, 32e6)))
+      text.textContent = now < total ? `${Math.round(now / 1048576)} MB so far. Once, then this browser keeps it.` : 'Warming up. A few seconds more.'
+      bar.style.transform = `scaleX(${far})`
     },
   })
   if (mine !== run) { loaded.dispose(); return null }
@@ -237,7 +255,7 @@ function report(lesson: Lesson): void {
   $('#which').textContent = `${lesson.title}, ${length(lesson.summary.durationSec)}${lesson.synthetic ? '. Scripted, with computer voices.' : '.'}`
   $('#told').textContent = mid === null ? (kept.length ? 'No answer yet.' : all.length ? 'Nothing left on the list.' : 'No questions this time.') : `${lesson.synthetic ? 'This class got' : 'You waited'} ${mid.toFixed(1)} seconds.`
   $('#counts').textContent = mid === null
-    ? kept.length ? 'The lesson ended while a question was still open, so there is no wait to count.' : all.length ? 'You crossed out every row. Put one back and the numbers return.' : 'Budd heard nobody ask anything. If that is wrong, the microphone may be too far from you.'
+    ? kept.length ? 'The lesson ended while a question was still open, so there is no wait to count.' : all.length ? 'You crossed out every row. Put one back and the numbers return.' : dropped ? 'The only questions it heard were the ones you marked as not a question.' : source.kind === 'sample' ? 'The sample was over before anybody asked something.' : 'Budd heard nobody ask anything. If that is wrong, the microphone may be too far from you.'
     : waits.length === 1 ? `One question, one wait. It ${reached ? 'reached' : 'did not reach'} ${whole} seconds.`
     : `That is the median of ${waits.length} waits: half were longer, half were shorter. ${reached} of ${waits.length} reached ${whole} seconds.`
   $('#mark').textContent = `${whole} s`
@@ -247,7 +265,7 @@ function report(lesson: Lesson): void {
   if (now) $(`.list button[data-id="${now}"]`)?.focus()
   $('.list').hidden = $('#hint').hidden = !all.length
   $<HTMLButtonElement>('#copy').hidden = $<HTMLButtonElement>('#save').hidden = !all.length
-  if (document.body.dataset.view !== 'report') view('report')
+  if (current !== 'report') view('report')
 }
 
 const length = (s: number) => `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`
@@ -280,8 +298,9 @@ function broke(error: unknown): void {
 }
 
 // ---- controls
-const mark = () => { if (listening?.engine.mark()) { was.textContent = 'Noted'; setTimeout(() => { was.innerHTML = '<kbd>Q</kbd> That was a question' }, 1100) } }
-const dismiss = () => { if (listening?.engine.dismiss()) { shown = null; phase('idle'); not.disabled = true } }
+const mark = () => { if (listening?.engine.mark()) { was.style.minWidth = `${was.offsetWidth}px`; was.textContent = 'Noted'; setTimeout(() => { was.innerHTML = '<kbd>Q</kbd> That was a question'; was.style.minWidth = '' }, 1100) } }
+let dropped = false
+const dismiss = () => { if (listening?.engine.dismiss()) { dropped = true; shown = null; phase('idle'); not.disabled = true } }
 const full = () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}))
 const end = $<HTMLButtonElement>('#end')
 
@@ -311,6 +330,7 @@ end.addEventListener('click', async () => {
 })
 speed.addEventListener('click', () => { if (source.kind === 'sample' && listening) { pace = pace === 1 ? 2 : 1; playSample(source.id, listening.engine.state().now) } })
 $('#full').addEventListener('click', full)
+document.addEventListener('fullscreenchange', () => { $('#full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen' })
 was.addEventListener('click', mark)
 not.addEventListener('click', dismiss)
 $('#again').addEventListener('click', () => view('start'))
@@ -353,14 +373,14 @@ settings.dark = $<HTMLInputElement>('#dark').checked
 window.addEventListener('beforeunload', (e: BeforeUnloadEvent) => { if (listening && source.kind !== 'sample') e.preventDefault() })
 
 window.addEventListener('keydown', (e: KeyboardEvent) => {
-  if (document.body.dataset.view !== 'live' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+  if (current !== 'live' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
   const key = e.key.toLowerCase()
   if (key === 'q') mark()
   else if (key === 'x') dismiss()
   else if (key === 'f') full()
 })
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.view === 'live' && !awake) void navigator.wakeLock?.request('screen').then((w) => { awake = w }, () => {}) })
+document.addEventListener('visibilitychange', () => { if (!document.hidden && current === 'live' && !awake) void navigator.wakeLock?.request('screen').then((w) => { awake = w }, () => {}) })
 
 const wanted = new URLSearchParams(location.search)
 if (SAMPLES[wanted.get('lesson') ?? '']) playSample(wanted.get('lesson')!, Math.max(0, Number(wanted.get('at')) || 0))
-else view('start')
+else view('start', true)

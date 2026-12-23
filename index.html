@@ -7,6 +7,7 @@
 <meta name="description" content="Budd is a browser tab for the class screen. It hears a teacher's question end and keeps the room quiet for three seconds.">
 <meta name="darkreader-lock"><meta name="color-scheme" content="only dark"><meta name="theme-color" content="#571019">
 <meta property="og:title" content="Budd: don't ring yet, someone is still thinking"><meta property="og:description" content="A browser tab that hears a teacher's question end and keeps the class quiet for three seconds."><meta property="og:image" content="./og.png"><meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/f/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/site/home.css">
@@ -14,7 +15,8 @@
 <body>
 <section class="hero">
   <header class="top"><nav aria-label="Page"><a href="#holds">How it holds</a><a href="#studies">The studies</a></nav><a class="logo" href="#">Budd</a><nav aria-label="Product"><a href="#hears">What it hears</a><a class="go" href="./app.html">Open Budd</a></nav></header>
-  <div class="bell swing" role="img" aria-label="An engraved school hand bell that stays still for three seconds and then rings"><div class="body"><img src="/img/bell.webp" width="1200" height="1133" alt=""></div></div>
+  <canvas class="waves" aria-hidden="true"></canvas>
+  <div class="bell swing" role="img" aria-label="An engraved school hand bell that stays still for three seconds and then rings"><div class="body"><img src="/img/bell-back.webp" width="600" height="566" alt=""><img src="/img/bell.webp" width="1200" height="1133" alt=""></div></div>
   <div class="l"><h1>Don’t ring yet.<br><em>Someone is still thinking.</em></h1></div>
   <div class="r"><p>Budd is a tab on the class screen. It hears your question end, keeps the room quiet for three seconds, and only then calls for an answer.</p><button class="b" id="ask">Ask, then listen</button><small>No sound is stored or sent.</small></div>
   <p class="t num" aria-live="polite"><b>0.0</b><span>“Who would disagree?”</span></p>
@@ -23,7 +25,7 @@
 
 <main>
 <section class="why" id="why">
-  <div class="clock" role="img" aria-label="An engraved school clock, ticking"><img src="/img/clock.webp" width="912" height="963" alt="" loading="lazy"><span class="hand"><i></i></span></div>
+  <div class="clock" role="img" aria-label="An engraved school clock, ticking"><img src="/img/clock.webp" width="912" height="963" alt="" loading="lazy" decoding="async"><span class="hand"><i></i></span></div>
   <div>
     <h2>One second is enough for the fastest hand.</h2>
     <p class="lead">Mary Budd Rowe trained teachers to wait three. With the 76 who got there, the average answer grew from 8 words to 27. This is what that difference sounds like:</p>
@@ -31,6 +33,16 @@
     <div class="ans"><b>27<span>words</span></b><q>Ice is still water, but it takes up more room once it freezes, so the same size piece weighs less than water, which is why it floats.</q></div>
     <p class="src">Both answers are ours, the two averages are hers: <a href="https://files.eric.ed.gov/fulltext/ED061103.pdf">Rowe, 1972, page 32</a>. Before and after training, no comparison group.</p>
   </div>
+</section>
+
+<section class="room" id="room">
+  <div class="head"><h2>It goes on the screen you already have.</h2><p class="lead">Open the tab on the computer behind your projector or class display and allow the microphone. There is nothing to install, no account to make, and nothing for students to hold.</p></div>
+  <div class="scene">
+    <img src="/img/room.webp" width="2000" height="1240" alt="An engraved classroom from above: twenty desks, tall windows, and Budd on the wall screen" loading="lazy" decoding="async">
+    <svg viewBox="0 0 2000 1240" aria-hidden="true"><polygon points="722,504 797,518 761,536 685,521"/><polygon points="887,535 969,549 937,568 853,553"/><polygon points="1065,567 1154,582 1126,603 1035,587"/><polygon points="1258,602 1355,618 1331,641 1233,624"/><polygon points="1468,640 1573,657 1554,682 1447,664"/><polygon points="624,549 704,563 667,583 585,569"/><polygon points="796,583 882,598 848,620 760,604"/><polygon points="982,619 1076,636 1044,659 949,642"/><polygon points="1185,658 1286,677 1257,702 1155,683"/><polygon points="1407,701 1516,722 1491,750 1379,728"/><polygon points="521,598 601,615 555,638 474,619"/><polygon points="699,636 786,655 742,679 655,658"/><polygon points="894,676 987,698 946,724 851,701"/><polygon points="1106,721 1208,745 1170,773 1066,748"/><polygon points="1338,770 1451,797 1417,828 1302,800"/><polygon points="403,653 483,674 430,699 349,677"/><polygon points="587,696 675,719 625,746 535,722"/><polygon points="788,743 886,767 840,797 740,771"/><polygon points="1008,794 1117,820 1077,853 965,826"/><polygon points="1251,851 1373,879 1340,916 1215,886"/></svg>
+    <div class="screen" aria-hidden="true"></div>
+  </div>
+  <div class="try"><p aria-live="polite">Every lit desk has something to say.</p><div class="two"><button class="b" data-wait="3">Wait three seconds</button><button class="b o" data-wait="1">Call after one</button></div><small>A drawing of the idea, not a measurement.</small></div>
 </section>
 
 <section class="holds" id="holds">
@@ -43,12 +55,11 @@
 </section>
 
 <section class="hears" id="hears">
-  <h2>It knows a question from “sit down, please”.</h2>
-  <div class="say"><label for="line">Type something a teacher would say</label><input id="line" autocomplete="off" spellcheck="false" maxlength="140" value="Why did the poet repeat it three times?">
+  <div class="say"><h2>It knows a question from “sit down, please”.</h2><div class="line"><label for="line">Type something a teacher would say</label><textarea id="line" rows="1" autocomplete="off" spellcheck="false" maxlength="110">Why did the poet repeat it three times?</textarea></div>
     <p class="verdict yes" aria-live="polite"><b>Budd holds.</b><span></span></p>
     <div class="chips"><button>Any questions?</button><button>And perimeter is</button><button>Can you sit down, please?</button><button>What would happen to the pond if all the algae died?</button><button>Who needs a pencil?</button></div></div>
-  <div class="stays"><p><b>It runs in the tab.</b> It downloads about 40 MB the first time, then works on its own. No sound ever leaves the laptop.</p><p><b>Nothing is recorded.</b> Budd keeps your questions and the seconds. Whatever else was said it forgets, and when you close the tab the rest is gone too.</p><p><b>Words are optional.</b> Switch them off and it keeps just the times.</p></div>
-  <img src="/img/laptop.webp" width="811" height="590" alt="An engraved laptop with a question on its screen" loading="lazy">
+  <div class="laptop"><img src="/img/laptop.webp" width="811" height="590" alt="An engraved laptop showing what the class would see" loading="lazy" decoding="async"><div class="screen" aria-hidden="true"></div></div>
+  <div class="stays"><p><b>It runs in the tab.</b> It downloads about 40 MB the first time, then works on its own. No sound ever leaves the laptop.</p><p><b>Nothing is recorded.</b> Budd keeps your questions and the seconds and forgets every other word. Close the tab and the list is gone as well.</p><p><b>Words are optional.</b> Switch them off and it keeps just the times.</p></div>
 </section>
 
 <section id="lesson">
@@ -64,11 +75,11 @@
     <div class="pair num"><div><b>2.62<small>s</small></b>with the lamp</div><div><b>1.19<small>s</small></b>without</div></div>
     <p class="src"><a href="https://files.eric.ed.gov/fulltext/ED241482.pdf">Gooding, Swift and Swift, 1984</a>. When the lamps were taken out, the classroom scores fell back to the level of the other groups: <a href="https://files.eric.ed.gov/fulltext/ED220276.pdf">Swift, 1982</a>. A third group got the lamp and written advice, and reached 1.80. The lamp timed every silence. Budd waits for a question first.</p>
   </div>
-  <div class="light"><img src="/img/lamp.webp" width="942" height="767" alt="An engraved signal lamp in a wire cage on a wooden box. Our drawing, not the original device." loading="lazy"></div>
+  <div class="light"><img src="/img/lamp.webp" width="942" height="767" alt="An engraved signal lamp in a wire cage on a wooden box. Our drawing, not the original device." loading="lazy" decoding="async"></div>
 </section>
 
 <section class="lim" id="limits">
-  <img src="/img/chair.webp" width="750" height="1078" alt="An engraved empty school chair" loading="lazy">
+  <img src="/img/chair.webp" width="750" height="1078" alt="An engraved empty school chair" loading="lazy" decoding="async">
   <div>
     <h2>No class has sat in front of it yet.</h2>
     <ul>
@@ -79,12 +90,12 @@
       <li><b>It mishears.</b>“Is a language fun?” was really “Isn’t language fun?”. If that bothers you, hide the words and keep the seconds.</li>
       <li><b>The rule is ours.</b>The studies speak about the average wait over a lesson. Holding every single question to the target is our choice, not a finding.</li>
     </ul>
-    <div class="plan"><h3>What we would test next</h3><p>Four teachers, five weeks. First Budd only counts and the screen stays dark. Then two of the four get the hold. In the last week everybody goes without it, to see what stays. <a href="./tested.html">How it was tested so far</a></p></div>
+    <div class="plan"><h3>What we would test next</h3><p>Four teachers, five weeks. First Budd only counts and the screen stays dark. Then two of the four get the hold. In the last week nobody gets it, to see what stays. <a href="./tested.html">How it was tested so far</a></p></div>
   </div>
 </section>
 
 <section class="end">
-  <div class="swing" role="img" aria-label="The bell seen from below, ringing"><div class="body"><img src="/img/under.webp" width="1100" height="1100" alt="" loading="lazy"><div class="mouth"><img class="clapper" src="/img/clapper.webp" width="1100" height="1100" alt="" loading="lazy"></div></div></div>
+  <div class="swing" role="img" aria-label="The bell seen from below, ringing"><div class="body"><img src="/img/under.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async"><div class="mouth"><img class="clapper" src="/img/clapper.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async"></div></div></div>
   <h2>Ask something<br>worth three seconds.</h2>
   <div class="two"><a class="b" href="./app.html">Open Budd</a><a class="b o" href="./app.html?lesson=reading-2">Watch a sample lesson</a></div>
 </section>

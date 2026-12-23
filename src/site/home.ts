@@ -2,12 +2,14 @@ import lesson from '../../results/lesson-reading-2.json'
 import { classify, type LessonSummary, type QuestionRule, type RejectRule } from '../engine/index.ts'
 import { Bell, calm, ding } from './bell.ts'
 import { fillList } from './list.ts'
+import { ClassScreen } from './screen.ts'
+import { Waves } from './waves.ts'
 
 const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<T>(s)!
 
 // ---- first screen
 {
-  const bell = new Bell($('.bell')), box = $('.t'), seconds = $('b', box), words = $('span', box)
+  const bell = new Bell($('.bell')), waves = new Waves($<HTMLCanvasElement>('.waves'), $('.bell')), box = $('.t'), seconds = $('b', box), words = $('span', box)
   const asked = ['“Who would disagree?”', '“Why did she leave?”', '“What makes it fair?”']
   let turn = 0, next = 0
   const ask = (pressed: boolean) => {
@@ -21,6 +23,7 @@ const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = docume
       box.classList.remove('on')
       if (pressed) ding()
       bell.ring()
+      waves.ring()
     }
     if (calm) return end()
     const step = (now: number) => {
@@ -33,8 +36,28 @@ const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = docume
     step(began)
   }
   $('#ask').addEventListener('click', () => ask(true))
-  $('.bell').addEventListener('click', () => { bell.ring(); ding() })
+  $('.bell').addEventListener('click', () => { bell.ring(); waves.ring(); ding() })
   setTimeout(() => { if (!turn) ask(false) }, calm ? 0 : 1300)
+}
+
+// ---- the room: the longer the quiet lasts, the more desks have something to say
+{
+  const room = $('.scene'), says = $('.try p'), wall = new ClassScreen($('.scene .screen'), [[0.5106, 0.1661], [0.7607, 0.209], [0.7512, 0.4095], [0.5102, 0.3495]])
+  const desks = [...room.querySelectorAll('polygon')], buttons = [...document.querySelectorAll<HTMLButtonElement>('.try button')]
+  // desk number and the second it is ready
+  const ready = new Map([[8, 0.4], [1, 0.8], [16, 1.3], [12, 1.5], [4, 1.7], [10, 1.9], [18, 2.1], [6, 2.25], [14, 2.4], [2, 2.55], [15, 2.65], [19, 2.8], [7, 2.9]])
+  let used = false
+  const run = (wait: number) => {
+    used = true
+    buttons.forEach((b) => b.classList.toggle('o', Number(b.dataset.wait) !== wait))
+    says.textContent = 'Every lit desk has something to say.'
+    wall.hold('Why did the ice float?', wait,
+      (t) => desks.forEach((d, i) => d.classList.toggle('on', (ready.get(i) ?? 9) <= t)),
+      () => { says.textContent = wait < 3 ? 'After one second, the two fastest.' : 'After three, most of the room.' })
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => run(Number(b.dataset.wait))))
+  const seen = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { seen.disconnect(); if (!used) run(3) } }, { threshold: 0.45 })
+  seen.observe(room)
 }
 
 // ---- three chapters: the class screen shows the chapter that is in the middle of the window
@@ -75,22 +98,32 @@ const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = docume
 
 // ---- what it hears: the same rules that run in a lesson
 {
-  const input = $<HTMLInputElement>('#line'), box = $('.verdict')
+  const input = $<HTMLTextAreaElement>('#line'), box = $('.verdict'), laptop = $('.laptop'), screen = new ClassScreen($('.screen', laptop), [[0.0481, 0.0873], [0.6708, 0.0525], [0.7078, 0.5831], [0.0875, 0.6746]])
   const why: Record<QuestionRule | RejectRule, string> = {
     wh: 'That asks the class to think.', 'wh-at-end': 'The question word came last, and it still counts.', inversion: 'That asks the class to think.', tag: 'It ends by asking.',
     more: 'You want one more answer.', blank: 'You left the last word for the class.', marked: 'It sounds like a question.',
-    'check-in': 'A check, not a question to think about.', aside: 'You told them something and checked they were with you.', rhetorical: 'Nobody is meant to answer that.', greeting: 'Good morning to you too.',
+    'check-in': 'A check, not a question to think about.', aside: 'You told them something and checked they were with you.', rhetorical: 'Nobody is meant to answer that.', greeting: 'A greeting. The lesson goes on.',
     request: 'You want something done, not answered.', permission: 'Somebody wants to know if they may.', logistics: 'That is about running the room, not about the lesson.', fragment: 'It stopped before it asked anything.', statement: 'Nothing in it asks. Budd waits only for questions.', empty: 'Say something first.',
   }
+  let wait = 0, seen = false
   const judge = () => {
-    const v = classify(input.value)
+    input.style.height = 'auto'
+    input.style.height = `${input.scrollHeight}px`
+    const v = classify(input.value), said = input.value.trim()
+    screen.listen()
+    clearTimeout(wait)
+    if (v.question && seen) wait = window.setTimeout(() => screen.hold(said), 600)
     box.className = `verdict${v.question ? ' yes' : ''}`
     $('b', box).textContent = v.question ? 'Budd holds.' : 'Budd lets it pass.'
-    $('span', box).textContent = why[v.rule]
+    // A sentence that stops at "is" is often half of a longer one, so it needs the little word teachers put in front.
+    $('span', box).textContent = v.rule === 'statement' && /\b(?:is|are|equals)\W*$/i.test(said) ? 'It may be half a sentence. Put “and” or “so” in front, and it is a blank to fill.' : why[v.rule]
   }
-  input.addEventListener('input', judge)
+  input.addEventListener('input', () => { input.value = input.value.replace(/\n/g, ' '); judge() })
   document.querySelectorAll<HTMLButtonElement>('.chips button').forEach((c) => c.addEventListener('click', () => { input.value = c.textContent!; judge() }))
-  judge()
+  document.fonts.ready.then(judge)
+  addEventListener('resize', () => { input.style.height = 'auto'; input.style.height = `${input.scrollHeight}px` })
+  const look = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { look.disconnect(); seen = true; judge() } }, { threshold: 0.5 })
+  look.observe(laptop)
 }
 
 // ---- the lesson after class

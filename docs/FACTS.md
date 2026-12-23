@@ -1,4 +1,4 @@
-# Facts Rowe may use
+# Facts Budd may use
 
 Every claim was checked in the source itself unless the entry says "abstract only". Verdicts: confirmed, partly, wrong, could not open.
 "WT1" is the pause after a teacher question. "WT2" is the pause after a student answer.
@@ -6,7 +6,7 @@ Every claim was checked in the source itself unless the entry says "abstract onl
 ## Read this first
 
 1. **Live devices already existed.** A voice-activated classroom light with a 3 second timer was patented in 1984 and used in the studies we cite. Do not write "first" or "nobody has done this".
-2. **Something close exists today under almost the same name.** Reytool has a free browser page called "Rowe Wait-Time 1 & 2 Silent Teacher Pacer". It is silent, says it runs on the device and shows a ring. The teacher has to press a key. It does not listen.
+2. **Something close exists today and carries the name of the same researcher.** Reytool has a free browser page called "Rowe Wait-Time 1 & 2 Silent Teacher Pacer". It is silent, says it runs on the device and shows a ring. The teacher has to press a key. It does not listen.
 3. **2.62 s is one group of ten teachers**, not all teachers who had the device. The other ten got the device plus written guides and reached 1.80 s.
 4. **The classroom gains faded** when the devices were taken out. The report shows this on a combined discourse score, not on wait time itself.
 
@@ -36,12 +36,12 @@ Sample: 40 middle school science teachers, 4 groups of 10, five suburban distric
 - **Target not reached.** The mean stayed below 3 s. A re-analysis (ERIC ED242682, PDF pages 6 and 7) found 5 device teachers who reached a 3 s mean more than once. Those five averaged 3.78 s.
 - **It faded.** When the devices were removed near week 14, the overall classroom scores of the device groups fell to the level of the others (ED220276, PDF pages 18, 22 and 30). Final exams came at the same time, so the authors do not blame removal alone. That score is a combined discourse measure, not wait time itself.
 - **Duration.** ED241482 says 12 weeks. ED220276 describes 15 weeks: 3 of baseline, then the devices until about week 14, then one week without.
-- **Both teacher and students saw the lights.** Rowe shows the hold to whoever sees the screen. That is a real difference.
+- **Both teacher and students saw the lights.** Budd shows the hold to whoever sees the screen. That is a real difference.
 - **It timed any silence.** The device could not tell a question from another sentence.
 
 **Safe line:** "In a 1980s study, ten science teachers who used a light that timed the silence averaged 2.62 seconds after a question. Ten comparison teachers averaged 1.19."
 
-**Do not write:** "teachers went from 1.27 to 2.62", "40 teachers doubled their wait time", "teachers reached 3 seconds", or anything that suggests a lasting effect. Do not present the result as evidence for Rowe itself: Rowe has not been tested in a class.
+**Do not write:** "teachers went from 1.27 to 2.62", "40 teachers doubled their wait time", "teachers reached 3 seconds", or anything that suggests a lasting effect. Do not present the result as evidence for Budd itself: Budd has not been tested in a class.
 
 ## h. Existing tools
 
@@ -70,7 +70,7 @@ EduSense (Carnegie Mellon, 2019, doi 10.1145/3351229) suggested a pop-up 3 secon
 
 CoGuide, Starlight, Sibme and Aristotal also report wait time after the lesson.
 
-**Safe line:** "Most tools report wait time after class. Rowe shows it while the silence is still happening, and nothing is recorded."
+**Safe line:** "Most tools report wait time after class. Budd shows it while the silence is still happening, and nothing is recorded."
 
 **Do not write:** "the only live tool", "the first", "no one else listens on the device" (LessonLens transcribes on the device).
 
@@ -170,9 +170,9 @@ Check with the engine team that skipping really exists before using the second s
 ## Wording rules for the site
 
 - Say who measured it and when. "Rowe found", not "teachers do".
-- The research threshold is an **average over a lesson**, not a minimum for each question. Rowe holds each single question to 3 s. That is our design choice, not something these studies tested.
+- The research threshold is an **average over a lesson**, not a minimum for each question. Budd holds each single question to 3 s. That is our design choice, not something these studies tested.
 - Our summary shows a **median**. The studies report **means**. Do not compare them without saying so.
-- Always say that Rowe itself has not been tested with teachers, unless that changes.
+- Always say that Budd itself has not been tested with teachers, unless that changes.
 - The app carries the name of a real researcher. Suggested footer: "Named after Mary Budd Rowe, who measured wait time. Not affiliated with her estate or any university."
 
 ## Could not verify

@@ -6,6 +6,7 @@
 <title>How it was tested · Budd</title>
 <meta name="description" content="What Budd catches, what it misses, and how we would test it in a real class.">
 <meta name="darkreader-lock"><meta name="color-scheme" content="only dark"><meta name="theme-color" content="#571019">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/f/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/site/tested.css">
@@ -13,7 +14,7 @@
 <body>
 <header class="top"><a class="logo" href="./index.html" aria-label="Budd, front page">Budd</a><nav aria-label="Page"><a href="./index.html#studies">The studies</a><a class="go" href="./app.html">Open Budd</a></nav></header>
 <main>
-<section class="open"><div><h1>How it was tested.</h1><p class="lead">Three runs, printed in full. How to count was written down before each one, and the first result is the one you see.</p></div>
+<section class="open"><div><h1>How it was tested.</h1><p class="lead">Three runs. The counting rules were written down before each one, and the first result is the one you see here, good or bad.</p></div>
 <img src="/img/clock.webp" width="912" height="963" alt=""></section>
 
 <section class="runs">
@@ -26,7 +27,7 @@
 </section>
 
 <section class="text">
-  <h2>What the second run changed.</h2>
+  <h2>What the lecture changed.</h2>
   <div class="cols"><p><b>Teachers can overrule it.</b> One key says “that was a question”, another says “not a question”. A tool that is wrong this often must be easy to correct in front of a class.</p>
   <p><b>Broken sentences are joined.</b> People breathe in the middle of a question. Budd now glues the halves together before it decides. This came after the run, so the number above does not include it.</p>
   <p><b>Rows can be crossed out later.</b> The list after the lesson lets you drop what was not a question, and the numbers follow.</p></div>
@@ -35,7 +36,15 @@
 <section class="text">
   <h2>What we would test in a class.</h2>
   <p class="lead">Four teachers, the same subject, five weeks. Nothing here has happened yet.</p>
-  <ol><li><b>Weeks one and two.</b> Budd only counts. The screen stays dark, so nobody changes anything for it. The switch for that is already in the app.</li><li><b>Weeks three and four.</b> Two teachers get the hold on the screen, two go on as before.</li><li><b>What we compare.</b> The median wait, the share of questions that reach the target, and how many different students answer in a lesson, counted by an observer with a seating plan.</li><li><b>What would make us stop.</b> Teachers switching it off, or students saying the screen makes them nervous. We would ask both after every week.</li><li><b>And then without it.</b> What the lamp of the 1980s had gained faded when it was taken away. The fifth week, without Budd, shows whether ours does too.</li></ol>
+  <div class="weeks" role="table" aria-label="The plan week by week">
+    <div role="row"><span role="columnheader"></span><span role="columnheader">Week 1</span><span role="columnheader">2</span><span role="columnheader">3</span><span role="columnheader">4</span><span role="columnheader">5</span></div>
+    <div role="row"><span role="rowheader">Two teachers</span><i role="cell" style="grid-column:span 2">Budd only counts</i><i role="cell" class="on" style="grid-column:span 2">Budd holds the quiet</i><i role="cell">Only counts</i></div>
+    <div role="row"><span role="rowheader">Two others</span><i role="cell" style="grid-column:span 5">Budd only counts, the screen stays dark</i></div>
+  </div>
+  <div class="cols"><p><b>Why it counts first.</b> Two weeks with a dark screen show how long these teachers wait today. The switch for that is already in the app.</p>
+  <p><b>What we compare.</b> The median wait, the share of questions that reach the target, and how many different students answer in a lesson, counted by an observer with a seating plan.</p>
+  <p><b>Why the last week.</b> With the lamp of the 1980s, the gains were lost once it was taken away. A week without the hold shows if the same happens here.</p>
+  <p><b>What would make us stop.</b> Teachers switching it off, or students saying the screen makes them nervous. We would ask both after every week.</p></div>
 </section>
 
 <section class="text">

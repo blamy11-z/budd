@@ -21,8 +21,8 @@ export class Bell {
     this.clapper = box.querySelector<HTMLElement>('.clapper')
   }
 
-  private angle(): number {
-    const m = new DOMMatrixReadOnly(getComputedStyle(this.body).transform)
+  private angle(what: HTMLElement): number {
+    const m = new DOMMatrixReadOnly(getComputedStyle(what).transform)
     return (Math.atan2(m.b, m.a) * 180) / Math.PI
   }
 
@@ -32,8 +32,9 @@ export class Bell {
     this.playing.push(what.animate(frames, { duration: seconds * 1000, easing: 'linear' }))
   }
 
-  private stop(): number {
-    const now = this.playing.length ? this.angle() : 0
+  /** Stops whatever moves and says at which angles the bell and its clapper were. */
+  private stop(): [number, number] {
+    const now: [number, number] = this.playing.length ? [this.angle(this.body), this.clapper ? this.angle(this.clapper) : 0] : [0, 0]
     this.playing.forEach((a) => a.cancel())
     this.playing = []
     return now
@@ -41,15 +42,15 @@ export class Bell {
 
   /** Lets a running swing die out instead of cutting it off. */
   still(): void {
-    const now = this.stop()
+    const [now] = this.stop()
     if (!calm && Math.abs(now) > 0.05) this.play(this.body, (t) => now * (1 - t / 0.5) ** 2, 0.5)
   }
 
   ring(seconds = 4): void {
-    const now = this.stop()
+    const [now, inside] = this.stop()
     if (calm) return
     this.play(this.body, (t) => swingAt(t, seconds, now), seconds)
-    if (this.clapper) this.play(this.clapper, (t) => -1.5 * swingAt(Math.max(0, t - 0.16), seconds - 0.16), seconds)
+    if (this.clapper) this.play(this.clapper, (t) => inside * Math.exp(-t * 7) * (1 - t / seconds) - 1.5 * swingAt(Math.max(0, t - 0.16), seconds - 0.16), seconds)
   }
 }
 

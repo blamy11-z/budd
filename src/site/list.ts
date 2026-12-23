@@ -15,14 +15,17 @@ export function fillList(body: HTMLTableSectionElement, questions: readonly Ques
       return c
     }
     cell('at num', clock(q.askedAt))
-    const words = cell('tx', q.text || 'Words were off')
+    const words = cell('tx', ''), said = document.createElement('div')
+    said.className = 'cell'
+    said.append(Object.assign(document.createElement('span'), { textContent: q.text || 'Words were off' }))
+    words.append(said)
     if (drop) {
       const b = document.createElement('button')
       b.type = 'button'
       b.dataset.id = String(q.id)
       b.textContent = gone ? 'Put it back' : 'Not a question'
       b.addEventListener('click', () => drop.toggle(q.id))
-      words.append(' ', b)
+      said.append(b)
     }
     const bar = document.createElement('i')
     bar.style.setProperty('--i', String(i))
