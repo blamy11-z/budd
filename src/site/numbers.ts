@@ -1,5 +1,6 @@
 import one from '../../results/engine-round-1.json'
 import two from '../../results/engine-room-round-2.json'
+import early from '../../results/engine-real.json'
 
 const all = one.heldOut.all, by = one.heldOut.byCondition
 const of = (c: { recall: { matched: number; teacherQuestions: number } }) => `${c.recall.matched} of ${c.recall.teacherQuestions}`
@@ -19,5 +20,6 @@ export const numbers: Record<string, string> = {
   roomOf: `${two.found.withHold} of ${two.found.asked}`,
   holds: String(two.holds.all),
   extra: String(two.holdsNobodyWasAskedFor.count),
+  early: `${early.everyQuestionPutToSomeone.recall.matched} of ${early.everyQuestionPutToSomeone.recall.reference}`,
   brief: String(two.holdsNobodyWasAskedFor.underOneSecond),
 }

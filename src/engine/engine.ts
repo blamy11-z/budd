@@ -7,8 +7,11 @@ import {
 export interface EngineOptions {
   /** Seconds to hold. Clamped to 2 to 8. */
   target?: number
-  /** False keeps every `text` empty. The question is still recognised. */
-  keepText?: boolean
+  /**
+   * False keeps every `text` empty. The question is still recognised.
+   * `questions` keeps the words of questions and forgets everything else as soon as the next speech is understood.
+   */
+  keepText?: boolean | 'questions'
   /** Replaces the classifier, for replaying lessons saved without text. */
   decide?: (segment: Segment) => boolean
 }
@@ -54,6 +57,7 @@ export const clampTarget = (seconds: number): number =>
 export class LessonEngine {
   private target: number
   private readonly keepText: boolean
+  private readonly forgetOthers: boolean
   private readonly decide: (segment: Segment) => boolean
   private readonly speech: Speech[] = []
   private readonly saved: Segment[] = []
@@ -66,7 +70,8 @@ export class LessonEngine {
 
   constructor(options: EngineOptions = {}) {
     this.target = clampTarget(options.target ?? DEFAULT_TARGET)
-    this.keepText = options.keepText ?? true
+    this.keepText = options.keepText !== false
+    this.forgetOthers = options.keepText === 'questions'
     this.decide = options.decide ?? ((s) => isQuestion(s.text))
   }
 
@@ -144,6 +149,7 @@ export class LessonEngine {
       if (first >= 0) this.asked.splice(first, 1)
       if (first >= 0 || this.decide({ ...segment, text })) this.ask({ ...segment, text })
     }
+    if (this.forgetOthers) for (const s of this.saved.slice(0, -1)) if (!this.asked.some((a) => a.event.id === s.id)) s.text = ''
     this.settle()
   }
 
@@ -162,7 +168,7 @@ export class LessonEngine {
   }
 
   segments(): Segment[] {
-    return this.saved.map((s) => ({ ...s }))
+    return this.saved.map((s) => (this.forgetOthers && !this.asked.some((a) => a.event.id === s.id) ? { ...s, text: '' } : { ...s }))
   }
 
   summary(durationSec: number = this.now): LessonSummary {

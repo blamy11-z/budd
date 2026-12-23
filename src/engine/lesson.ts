@@ -1,5 +1,5 @@
 import { LessonEngine } from './engine.ts'
-import type { Lesson, Segment } from './types.ts'
+import type { Lesson, QuestionEvent, Segment } from './types.ts'
 
 export function saveLesson(engine: LessonEngine, about: { title: string; synthetic: boolean; durationSec?: number }): Lesson {
   return {
@@ -20,8 +20,13 @@ export function readLesson(value: unknown): Lesson {
   if (typeof l.synthetic !== 'boolean') throw new Error('The lesson file does not say whether its audio was synthetic.')
   if (!l.summary || !Number.isFinite(l.summary.durationSec) || !Number.isFinite(l.summary.target) || !Array.isArray(l.summary.questions))
     throw new Error('The lesson file has no summary.')
+  if (!l.summary.questions.every(isQuestionEvent)) throw new Error('The lesson file has a damaged list of questions.')
   if (!Array.isArray(l.segments) || !l.segments.every(isSegment)) throw new Error('The lesson file has a damaged list of speech.')
   return l as Lesson
+}
+
+function isQuestionEvent(q: QuestionEvent): boolean {
+  return !!q && Number.isFinite(q.id) && Number.isFinite(q.askedAt) && typeof q.text === 'string' && (q.waited === null || Number.isFinite(q.waited))
 }
 
 function isSegment(s: Segment): boolean {

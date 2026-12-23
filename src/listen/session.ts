@@ -5,8 +5,8 @@ import { Pipeline, type Utterance } from './pipeline.ts'
 export interface ListenOptions {
   /** Seconds to hold, 2 to 8. */
   target?: number
-  /** False keeps words out of the lesson. Questions are still recognised. */
-  keepText?: boolean
+  /** False keeps words out of the lesson. `questions` keeps only the words of questions. Questions are recognised either way. */
+  keepText?: boolean | 'questions'
   title?: string
   /** Called about 30 times a second while sound comes in. */
   onState?: (state: LiveState) => void

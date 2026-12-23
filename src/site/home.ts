@@ -79,7 +79,7 @@ const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = docume
     wh: 'That asks the class to think.', 'wh-at-end': 'The question word came last, and it still counts.', inversion: 'That asks the class to think.', tag: 'It ends by asking.',
     more: 'You want one more answer.', blank: 'You left the last word for the class.', marked: 'It sounds like a question.',
     'check-in': 'A check, not a question to think about.', aside: 'You told them something and checked they were with you.', rhetorical: 'Nobody is meant to answer that.', greeting: 'Good morning to you too.',
-    request: 'You want something done, not answered.', permission: 'Somebody wants to know if they may.', logistics: 'That is about pencils and paper.', fragment: 'It stopped before it asked anything.', statement: 'You are telling, not asking.', empty: 'Say something first.',
+    request: 'You want something done, not answered.', permission: 'Somebody wants to know if they may.', logistics: 'That is about running the room, not about the lesson.', fragment: 'It stopped before it asked anything.', statement: 'Nothing in it asks. Budd waits only for questions.', empty: 'Say something first.',
   }
   const judge = () => {
     const v = classify(input.value)

@@ -130,6 +130,26 @@ describe('reading a lesson file', () => {
     expect(() => readLesson(null)).toThrow('not a saved lesson')
     expect(() => readLesson({ format: 'budd-lesson', version: 2 })).toThrow('newer version')
     expect(() => readLesson({ format: 'budd-lesson', version: 1, synthetic: true, summary: { durationSec: 1, target: 3, questions: [] }, segments: [{ id: 1 }] })).toThrow('damaged')
+    expect(() => readLesson({ format: 'budd-lesson', version: 1, synthetic: true, summary: { durationSec: 1, target: 3, questions: [null] }, segments: [] })).toThrow('damaged list of questions')
+  })
+})
+
+describe('words that are not a question', () => {
+  it('are forgotten when only questions are kept, also in the saved lesson', () => {
+    const e = new LessonEngine({ keepText: 'questions' })
+    say(e, seg(1, 0, 1, 'Hannah, would you move over a little?'))
+    say(e, seg(2, 2, 3, 'Why did the poet repeat it?'))
+    say(e, seg(3, 6, 7, 'It sounds like a real echo.'))
+    const lesson = saveLesson(e, { title: 'x', synthetic: true })
+    expect(lesson.segments.map((s) => s.text)).toEqual(['', 'Why did the poet repeat it?', ''])
+    expect(JSON.stringify(lesson)).not.toMatch(/Hannah|echo/)
+  })
+
+  it('can still be marked as a question while they are the last thing said', () => {
+    const e = new LessonEngine({ keepText: 'questions' })
+    say(e, seg(1, 0, 1, 'Tell me about the pond.'))
+    expect(e.mark()).toBe(true)
+    expect(e.summary().questions[0]!.text).toBe('Tell me about the pond.')
   })
 })
 

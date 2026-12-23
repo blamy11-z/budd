@@ -19,6 +19,7 @@ export function fillList(body: HTMLTableSectionElement, questions: readonly Ques
     if (drop) {
       const b = document.createElement('button')
       b.type = 'button'
+      b.dataset.id = String(q.id)
       b.textContent = gone ? 'Put it back' : 'Not a question'
       b.addEventListener('click', () => drop.toggle(q.id))
       words.append(' ', b)

@@ -11,10 +11,10 @@ import { clock, fillList, middle } from './list.ts'
 const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<T>(s)!
 const SAMPLES: Record<string, Lesson> = { 'reading-2': readLesson(poetry), 'math-2': readLesson(area), 'science-2': readLesson(webs) }
 
-type Source = { kind: 'sample'; id: string } | { kind: 'mic' } | { kind: 'file'; file: File }
+type Source = { kind: 'sample'; id: string } | { kind: 'mic' } | { kind: 'file'; file: File } | { kind: 'saved' }
 type View = 'start' | 'load' | 'live' | 'report' | 'fail'
 
-const settings = { target: DEFAULT_TARGET, words: true, sound: false }
+const settings = { target: DEFAULT_TARGET, words: true, sound: false, dark: false }
 let models: BrowserModels | null = null
 let listening: Listening | null = null
 let source: Source = { kind: 'mic' }
@@ -35,6 +35,8 @@ const was = $<HTMLButtonElement>('#was'), not = $<HTMLButtonElement>('#not')
 let shown: number | null = null
 let rung = new Set<number>()
 let clears = 0
+/** A count of the questions so far, the only thing on a dark screen. */
+const tally = $('.tally')
 
 function phase(name: 'idle' | 'holding' | 'open' | 'held' | 'short'): void {
   if (live.dataset.phase === name) return
@@ -45,6 +47,10 @@ function phase(name: 'idle' | 'holding' | 'open' | 'held' | 'short'): void {
 function render(state: LiveState): void {
   const q = state.current
   not.disabled = !q
+  if (settings.dark) {
+    const n = listening?.engine.summary().questions.length ?? 0
+    tally.textContent = `${n} ${n === 1 ? 'question' : 'questions'} so far.`
+  }
   if (q) {
     clearTimeout(clears)
     if (q.id !== shown) {
@@ -57,7 +63,7 @@ function render(state: LiveState): void {
     line.style.transform = `scaleX(${Math.min(1, state.heldFor / state.target)})`
     if (state.phase === 'open') {
       under.textContent = 'Hands up, please.'
-      if (!rung.has(q.id)) { rung.add(q.id); bell.ring(); if (settings.sound) ding(1.6) }
+      if (!rung.has(q.id)) { rung.add(q.id); bell.ring(); if (settings.sound && !settings.dark) ding(1.6) }
       phase('open')
     } else {
       under.textContent = 'Think.'
@@ -79,7 +85,7 @@ function render(state: LiveState): void {
 /** What a sample says at this moment. There is no sound in it, so the words are the only way to follow. */
 function caption(lesson: Lesson, now: number): void {
   const s = lesson.segments.findLast((x) => x.start <= now)
-  const on = !!s?.text && now <= s.end + 0.5 && settings.words
+  const on = !!s?.text && now <= s.end + 0.5 && settings.words && !settings.dark
   heard.classList.toggle('on', on)
   if (on) heard.textContent = `“${s.text.replace(/^"+|"+$/g, '')}”`
 }
@@ -87,6 +93,7 @@ function caption(lesson: Lesson, now: number): void {
 let awake: WakeLockSentinel | null = null
 async function enter(mode: string): Promise<void> {
   $('.mode').textContent = mode
+  live.classList.toggle('dark', settings.dark)
   shown = null
   rung = new Set()
   clearTimeout(clears)
@@ -102,9 +109,18 @@ async function enter(mode: string): Promise<void> {
 const speed = $<HTMLButtonElement>('#speed')
 let pace = 1
 
+/** What Q and X changed so far has to survive a change of speed, which plays the lesson again from the start. */
+function withCorrections(lesson: Lesson): Lesson {
+  if (!listening) return lesson
+  const now = listening.engine.state().now, kept = listening.engine.summary().questions
+  const later = lesson.summary.questions.filter((q) => q.askedAt > now && !kept.some((k) => k.id === q.id))
+  return { ...lesson, summary: { ...lesson.summary, questions: [...kept, ...later] } }
+}
+
 function playSample(id: string, from = 0): void {
-  const lesson = SAMPLES[id]
-  if (!lesson) return
+  const original = SAMPLES[id]
+  if (!original) return
+  const lesson = from ? withCorrections(original) : original
   const mine = ++run
   source = { kind: 'sample', id }
   speed.hidden = false
@@ -130,7 +146,7 @@ async function ready(mine: number): Promise<BrowserModels | null> {
   const { loadModels } = await import('../listen/browser-models.ts')
   const loaded = await loadModels({
     onProgress: (now, total) => {
-      if (mine !== run || total < 2e6) return
+      if (mine !== run || total < 2e7) return // small files arrive first, the counter starts with the model itself
       const mb = (n: number) => Math.round(n / 1048576)
       text.textContent = now < total ? `${mb(now)} of ${mb(total)} MB. Once, then this browser keeps it.` : 'Warming up. A few seconds more.'
       bar.style.transform = `scaleX(${now / total})`
@@ -140,7 +156,19 @@ async function ready(mine: number): Promise<BrowserModels | null> {
   return (models = loaded)
 }
 
-async function listen(next: Exclude<Source, { kind: 'sample' }>): Promise<void> {
+/** A file without sound is turned down here, before anything is downloaded for it. */
+function playable(file: File): Promise<boolean> {
+  return new Promise((done) => {
+    const probe = document.createElement('video'), url = URL.createObjectURL(file)
+    const end = (ok: boolean) => { URL.revokeObjectURL(url); done(ok) }
+    probe.preload = 'metadata'
+    probe.onloadedmetadata = () => end(probe.duration > 0)
+    probe.onerror = () => end(false)
+    probe.src = url
+  })
+}
+
+async function listen(next: Extract<Source, { kind: 'mic' | 'file' }>): Promise<void> {
   const mine = ++run
   source = next
   speed.hidden = true
@@ -151,10 +179,10 @@ async function listen(next: Exclude<Source, { kind: 'sample' }>): Promise<void> 
       const probe = await navigator.mediaDevices.getUserMedia({ audio: true })
       probe.getTracks().forEach((t) => t.stop())
       if (mine !== run) return
-    }
+    } else if (!(await playable(next.file))) throw new Error('This file could not be read as audio.')
     const ears = await ready(mine)
     if (!ears || mine !== run) return
-    const options: ListenOptions = { target: settings.target, keepText: settings.words, onState: (s) => { if (mine === run) render(s) }, onError: (e) => { if (mine === run) broke(e) } }
+    const options: ListenOptions = { target: settings.target, keepText: settings.words ? 'questions' : false, onState: (s) => { if (mine === run) render(s) }, onError: (e) => { if (mine === run) broke(e) } }
     let session: Listening
     if (next.kind === 'mic') session = await (await import('../listen/microphone.ts')).listenMicrophone(ears, { ...options, title: 'Your lesson' })
     else session = await (await import('../listen/file.ts')).listenFile(ears, next.file, { ...options, speed: 'live', audible: true })
@@ -176,28 +204,34 @@ function report(lesson: Lesson): void {
   listening = null
   if (lesson !== last) { last = lesson; gone = new Set() }
   const { target } = lesson.summary
+  const now = document.activeElement instanceof HTMLButtonElement ? document.activeElement.dataset.id : undefined
   const all = lesson.summary.questions.map((q) => (settings.words ? q : { ...q, text: '' }))
   const kept = all.filter((q) => !gone.has(q.id)), waits = kept.flatMap((q) => (q.waited === null ? [] : [q.waited]))
   const mid = middle(waits), reached = waits.filter((w) => w >= target).length
   const whole = Number.isInteger(target) ? String(target) : target.toFixed(1)
-  $('#which').textContent = `${lesson.title}, ${clock(lesson.summary.durationSec)} minutes${lesson.synthetic ? '. Scripted, with computer voices.' : '.'}`
-  $('#told').textContent = mid === null ? 'No questions this time.' : `${lesson.synthetic ? 'This class got' : 'You waited'} ${mid.toFixed(1)} seconds.`
+  $('#which').textContent = `${lesson.title}, ${length(lesson.summary.durationSec)}${lesson.synthetic ? '. Scripted, with computer voices.' : '.'}`
+  $('#told').textContent = mid === null ? (kept.length ? 'No answer yet.' : all.length ? 'Nothing left on the list.' : 'No questions this time.') : `${lesson.synthetic ? 'This class got' : 'You waited'} ${mid.toFixed(1)} seconds.`
   $('#counts').textContent = mid === null
-    ? 'Budd heard nobody ask anything. If that is wrong, the microphone may be too far from you.'
-    : `That is the middle one of ${waits.length} ${waits.length === 1 ? 'wait' : 'waits'}: half were longer, half were shorter. ${reached} of ${waits.length} reached ${whole} seconds.`
+    ? kept.length ? 'The lesson ended while a question was still open, so there is no wait to count.' : all.length ? 'You crossed out every row. Put one back and the numbers return.' : 'Budd heard nobody ask anything. If that is wrong, the microphone may be too far from you.'
+    : waits.length === 1 ? `One question, one wait. It ${reached ? 'reached' : 'did not reach'} ${whole} seconds.`
+    : `That is the median of ${waits.length} waits: half were longer, half were shorter. ${reached} of ${waits.length} reached ${whole} seconds.`
   $('#mark').textContent = `${whole} s`
   const body = $<HTMLTableSectionElement>('.list tbody')
   fillList(body, all, target, { gone, toggle: (id) => { if (!gone.delete(id)) gone.add(id); report(lesson) } })
   if (!all.length) { const c = body.insertRow(); c.className = 'empty'; const cell = c.insertCell(); cell.colSpan = 4; cell.textContent = 'The list is empty.' }
-  $('.list').hidden = !all.length
+  if (now) $(`.list button[data-id="${now}"]`)?.focus()
+  $('.list').hidden = $('#hint').hidden = !all.length
   $<HTMLButtonElement>('#copy').hidden = $<HTMLButtonElement>('#save').hidden = !all.length
   if (document.body.dataset.view !== 'report') view('report')
 }
 
-/** The lesson without the rows the teacher crossed out. */
+const length = (s: number) => `${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`
+
+/** The lesson without the rows the teacher crossed out. Of everything else that was said only the times are left. */
 function corrected(lesson: Lesson): Lesson {
   const questions = lesson.summary.questions.filter((q) => !gone.has(q.id)), waits = questions.flatMap((q) => (q.waited === null ? [] : [q.waited]))
-  return { ...lesson, summary: { ...lesson.summary, questions, medianWait: middle(waits), heldShare: waits.length ? waits.filter((w) => w >= lesson.summary.target).length / waits.length : 0 } }
+  const segments = lesson.segments.map((s) => (settings.words && questions.some((q) => q.id === s.id) ? s : { ...s, text: '' }))
+  return { ...lesson, segments, summary: { ...lesson.summary, questions, medianWait: middle(waits), heldShare: waits.length ? waits.filter((w) => w >= lesson.summary.target).length / waits.length : 0 } }
 }
 
 // ---- what can go wrong
@@ -211,7 +245,7 @@ function broke(error: unknown): void {
     : name === 'NotFoundError' || name === 'OverconstrainedError' ? ['No microphone was found.', 'Plug one in or turn it on in the system settings, then try again.']
     : name === 'NotReadableError' || name === 'AbortError' ? ['Another program is holding the microphone.', 'Close the video call or the recorder that uses it, then try again.']
     : name === 'NotSupportedError' || /microphone here/.test(message) ? ['This browser cannot listen here.', 'Open the page over https in a current Chrome, Edge, Firefox or Safari.']
-    : /models could not be loaded|speech worker/.test(message) ? ['The speech model did not arrive.', navigator.onLine ? 'The download was cut off or blocked by the network. School filters sometimes block huggingface.co.' : 'You seem to be offline. The model is needed once, after that Budd works without a connection.']
+    : /models could not be loaded|speech worker/.test(message) ? ['The speech model did not arrive.', navigator.onLine ? 'The download was cut off or blocked by the network. School filters sometimes block huggingface.co or cdn.jsdelivr.net.' : 'You seem to be offline. The model is needed once, after that Budd works without a connection.']
     : /read as audio/.test(message) ? ['That file has no sound Budd can read.', 'Try an MP3, WAV, M4A or a video with sound.']
     : /lesson/i.test(message) ? ['That is not a lesson saved by Budd.', message]
     : ['Listening stopped.', message || 'Something went wrong. Try again.']
@@ -239,6 +273,7 @@ $<HTMLInputElement>('#file').addEventListener('change', async (e) => {
   input.value = ''
   if (!file) return
   if (!/\.json$/i.test(file.name)) return void listen({ kind: 'file', file })
+  source = { kind: 'saved' }
   try { report(readLesson(await file.text().then((t) => { try { return JSON.parse(t) } catch { throw new Error('This file is not a saved lesson.') } }))) } catch (error) { broke(error) }
 })
 $('#cancel').addEventListener('click', () => { run++; view('start') })
@@ -281,10 +316,15 @@ const setTarget = (v: number) => {
 $('#less').addEventListener('click', () => setTarget(settings.target - 0.5))
 $('#more').addEventListener('click', () => setTarget(settings.target + 0.5))
 $<HTMLInputElement>('#words').addEventListener('change', (e) => { settings.words = (e.currentTarget as HTMLInputElement).checked })
+$<HTMLInputElement>('#dark').addEventListener('change', (e) => { settings.dark = (e.currentTarget as HTMLInputElement).checked })
 $<HTMLInputElement>('#sound').addEventListener('change', (e) => { settings.sound = (e.currentTarget as HTMLInputElement).checked; if (settings.sound) ding(1.6) })
 // A reload keeps the switches as the visitor left them in some browsers.
 settings.words = $<HTMLInputElement>('#words').checked
 settings.sound = $<HTMLInputElement>('#sound').checked
+settings.dark = $<HTMLInputElement>('#dark').checked
+
+// A real lesson is only in this tab, so a slip of the mouse must not throw it away.
+window.addEventListener('beforeunload', (e: BeforeUnloadEvent) => { if (listening && source.kind !== 'sample') e.preventDefault() })
 
 window.addEventListener('keydown', (e: KeyboardEvent) => {
   if (document.body.dataset.view !== 'live' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
