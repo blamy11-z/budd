@@ -1,0 +1,42 @@
+# Food webs, grade 7. Fictional class.
+teacher: en-US-MichelleNeural
+Ts 0.6 | Today we are building a food web for a pond.
+Tm 0.9 | Who doesn't have a marker yet?
+Tq 1.1 | What living things would you find in a pond?
+S1s 0.6 | Frogs and fish.
+S2s 0.5 | Algae.
+Tq 0.8 | Where does algae get its energy?
+S3s 0.7 | From sunlight.
+Ts 0.8 | That makes it a producer, because it makes its own food.
+Tq 4.6 | What would happen to the pond if all the algae died?
+S1s 0.8 | The small fish would have nothing to eat.
+Tq 2.7 | And then what happens to the bigger fish?
+S2s 0.6 | They would starve too.
+Tr 0.4 | You see how it's all connected?
+Ts 0.7 | What we just described is called a chain reaction.
+Tq 1.0 | Are humans part of this food web?
+S3s 0.5 | Only if we go fishing.
+Tm 1.5 | Ryan, can you please stop tapping your pencil?
+Ts 0.6 | Let's add the heron to our diagram.
+Tq 0.4 | Does a heron eat plants or animals?
+S1s 0.7 | Animals.
+Tq 3.2 | How can you tell from the shape of its beak?
+S2s 0.8 | It's long and sharp, like a spear.
+Tg 1.0 | So it's a consumer, right at the top, isn't it?
+S3s 0.6 | Yes, a top predator.
+S1q 1.1 | What about snapping turtles?
+Ts 0.7 | Great addition. Put them next to the heron.
+Tr 0.6 | Guess what?
+Ts 0.9 | A snapping turtle can live for more than fifty years.
+Tq 1.3 | Which animals on our chart are decomposers?
+S2s 0.7 | None of them are.
+Tq 5.6 | What job do decomposers do that nobody else can do?
+S3s 0.6 | They break down dead stuff.
+Tm 1.0 | Do you guys need more space?
+Ts 0.8 | If we leave them out, the web falls apart.
+Tq 0.7 | Name one more decomposer, can you?
+S1s 0.8 | Mushrooms.
+Tq 1.8 | Have any of you seen mushrooms near water?
+S2s 0.5 | At my uncle's farm in Ohio.
+Tr 0.5 | Are we clear?
+Ts 1.0 | Take a picture of your web before you erase it.

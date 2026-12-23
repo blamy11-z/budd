@@ -1,0 +1,387 @@
+{
+ "format": "budd-lesson",
+ "version": 1,
+ "title": "Food webs, grade 7",
+ "synthetic": true,
+ "segments": [
+  {
+   "id": 1,
+   "start": 1.546,
+   "end": 3.884,
+   "text": "Today we are building a food web for a poem",
+   "speaker": "unknown"
+  },
+  {
+   "id": 2,
+   "start": 4.522,
+   "end": 5.612,
+   "text": "Who doesn't have a marker yet?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 3,
+   "start": 6.538,
+   "end": 8.396,
+   "text": "What living things would you find in a poem?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 4,
+   "start": 9.578,
+   "end": 10.7,
+   "text": "Flocks and fish.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 5,
+   "start": 11.306,
+   "end": 11.82,
+   "text": "Lg,",
+   "speaker": "unknown"
+  },
+  {
+   "id": 6,
+   "start": 12.298,
+   "end": 13.676,
+   "text": "Where does algae get its energy?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 7,
+   "start": 14.506,
+   "end": 15.116,
+   "text": "From some right.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 8,
+   "start": 15.914,
+   "end": 18.764,
+   "text": "That makes it a producer because it makes its own food.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 9,
+   "start": 19.53,
+   "end": 21.772,
+   "text": "What would happen to the pond if all the algae died?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 10,
+   "start": 26.41,
+   "end": 28.62,
+   "text": "The small fish would have nothing to eat.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 11,
+   "start": 29.354,
+   "end": 31.18,
+   "text": "And then what happens to the bigger fish?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 12,
+   "start": 33.898,
+   "end": 35.084,
+   "text": "They would start to",
+   "speaker": "unknown"
+  },
+  {
+   "id": 13,
+   "start": 35.658,
+   "end": 37.036,
+   "text": "You see how it's all connected",
+   "speaker": "unknown"
+  },
+  {
+   "id": 14,
+   "start": 37.418,
+   "end": 39.884,
+   "text": "What we just described is called a chain reaction.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 15,
+   "start": 40.426,
+   "end": 42.028,
+   "text": "Our humans part of the speed web.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 16,
+   "start": 43.018,
+   "end": 44.204,
+   "text": "Only if we go fishing.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 17,
+   "start": 44.682,
+   "end": 47.052,
+   "text": "Ryan, can you please stop tapping your pencil?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 18,
+   "start": 48.554,
+   "end": 50.316,
+   "text": "Let's add the hair into our diagram",
+   "speaker": "unknown"
+  },
+  {
+   "id": 19,
+   "start": 50.954,
+   "end": 52.684,
+   "text": "Does a hair and eat plants or animals?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 20,
+   "start": 53.13,
+   "end": 53.836,
+   "text": "Animals.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 21,
+   "start": 54.57,
+   "end": 56.236,
+   "text": "How can you tell from the shape of its feet?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 22,
+   "start": 59.562,
+   "end": 60.78,
+   "text": "It's long and sharp",
+   "speaker": "unknown"
+  },
+  {
+   "id": 23,
+   "start": 61.066,
+   "end": 61.868,
+   "text": "Like a spear",
+   "speaker": "unknown"
+  },
+  {
+   "id": 24,
+   "start": 62.666,
+   "end": 64.588,
+   "text": "So it's a consumer right at the top",
+   "speaker": "unknown"
+  },
+  {
+   "id": 25,
+   "start": 64.874,
+   "end": 65.26,
+   "text": "Isn't it?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 26,
+   "start": 66.282,
+   "end": 67.66,
+   "text": "Yes, a top predator.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 27,
+   "start": 68.138,
+   "end": 69.804,
+   "text": "What about snapping turtles?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 28,
+   "start": 70.954,
+   "end": 71.66,
+   "text": "Great edition.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 29,
+   "start": 72.714,
+   "end": 73.772,
+   "text": "Put them next to the heron.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 30,
+   "start": 74.506,
+   "end": 75.02,
+   "text": "Guess what?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 31,
+   "start": 75.658,
+   "end": 78.316,
+   "text": "A snapping turtle can live for more than 50 years.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 32,
+   "start": 79.21,
+   "end": 81.356,
+   "text": "Which animals on our charger decomposers",
+   "speaker": "unknown"
+  },
+  {
+   "id": 33,
+   "start": 82.666,
+   "end": 83.532,
+   "text": "None of them are.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 34,
+   "start": 84.266,
+   "end": 87.084,
+   "text": "What job do decomposers do that nobody else can do?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 35,
+   "start": 92.65,
+   "end": 93.804,
+   "text": "They break down dead stuff",
+   "speaker": "unknown"
+  },
+  {
+   "id": 36,
+   "start": 94.538,
+   "end": 95.788,
+   "text": "Do you guys need more space?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 37,
+   "start": 96.938,
+   "end": 99.116,
+   "text": "If we leave them out, the web falls apart.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 38,
+   "start": 99.946,
+   "end": 101.964,
+   "text": "Name one more decomposer, Kim Yue.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 39,
+   "start": 102.666,
+   "end": 103.532,
+   "text": "Mashems",
+   "speaker": "unknown"
+  },
+  {
+   "id": 40,
+   "start": 104.298,
+   "end": 106.188,
+   "text": "Have any of you see mushrooms near water?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 41,
+   "start": 107.946,
+   "end": 109.868,
+   "text": "At my uncle's farm in Ohio.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 42,
+   "start": 110.346,
+   "end": 111.02,
+   "text": "Are we clear?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 43,
+   "start": 111.498,
+   "end": 113.58,
+   "text": "Take a picture of your web before you erase it.",
+   "speaker": "unknown"
+  }
+ ],
+ "summary": {
+  "durationSec": 114.65,
+  "questions": [
+   {
+    "id": 3,
+    "text": "What living things would you find in a poem?",
+    "askedAt": 8.396,
+    "waited": 1.182,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 6,
+    "text": "Where does algae get its energy?",
+    "askedAt": 13.676,
+    "waited": 0.83,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 9,
+    "text": "What would happen to the pond if all the algae died?",
+    "askedAt": 21.772,
+    "waited": 4.638,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 11,
+    "text": "And then what happens to the bigger fish?",
+    "askedAt": 31.18,
+    "waited": 2.718,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 19,
+    "text": "Does a hair and eat plants or animals?",
+    "askedAt": 52.684,
+    "waited": 0.446,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 21,
+    "text": "How can you tell from the shape of its feet?",
+    "askedAt": 56.236,
+    "waited": 3.326,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 25,
+    "text": "Isn't it?",
+    "askedAt": 65.26,
+    "waited": 1.022,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 27,
+    "text": "What about snapping turtles?",
+    "askedAt": 69.804,
+    "waited": 1.15,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 34,
+    "text": "What job do decomposers do that nobody else can do?",
+    "askedAt": 87.084,
+    "waited": 5.566,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 40,
+    "text": "Have any of you see mushrooms near water?",
+    "askedAt": 106.188,
+    "waited": 1.758,
+    "endedBy": "unknown"
+   }
+  ],
+  "medianWait": 1.47,
+  "heldShare": 0.3,
+  "target": 3
+ }
+}

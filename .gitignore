@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+.claude/
+design/
+docs/private/
+eval/audio/
+*.mp4
+*.wav
+.round1/

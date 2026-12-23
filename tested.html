@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it was tested · Budd</title>
+<meta name="description" content="What Budd catches, what it misses, and how we would test it in a real class.">
+<meta name="darkreader-lock"><meta name="color-scheme" content="only dark"><meta name="theme-color" content="#571019">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/f/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/site/tested.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="./index.html" aria-label="Budd, front page">Budd</a><nav aria-label="Page"><a href="./index.html#studies">The studies</a><a class="go" href="./app.html">Open Budd</a></nav></header>
+<main>
+<section class="open"><div><h1>How it was tested.</h1><p class="lead">Two runs. In both, the rules were frozen before anybody looked at the result, and the first result is the one printed here.</p></div>
+<img src="/img/clock.webp" width="912" height="963" alt=""></section>
+
+<section class="runs">
+  <article><h2>Lessons we wrote</h2><p class="big num"><b data-n="caught">134</b> of <span data-n="asked">150</span></p><p>teacher questions caught in four scripted lessons it had never heard, each played three times: clean, with some noise, with a lot of noise.</p>
+    <table><tbody><tr><th>Clean sound</th><td data-n="clean">46 of 50</td></tr><tr><th>Some noise, 20 dB below the teacher</th><td data-n="snr20">45 of 50</td></tr><tr><th>A lot of noise, 10 dB below</th><td data-n="snr10">43 of 50</td></tr><tr><th>Holds nobody needed</th><td data-n="false">24</td></tr><tr><th>Middle error of the measured wait</th><td data-n="error">0.03 s</td></tr></tbody></table>
+    <p class="src">The voices are computer voices and the scripts have the same author as the rules. This run shows that the parts work together. It does not show how a class sounds.</p></article>
+  <article><h2>A lecture we did not write</h2><p class="big num"><b data-n="room">9</b> of <span data-n="roomAsked">23</span></p><p>questions caught in 16 minutes of a real seminar for adults, with students far from the microphone.</p>
+    <table><tbody><tr><th>Holds in total</th><td data-n="holds">30</td></tr><tr><th>Holds when nobody had been asked</th><td data-n="extra">21</td></tr><tr><th>Of those, gone in under a second</th><td data-n="brief">13</td></tr></tbody></table>
+    <p class="src">Recording: MIT OpenCourseWare 5.95J, lecture 6, CC BY-NC-SA. An AI model marked the questions from the published transcript, without listening. We keep the audio to ourselves and publish only the counts.</p></article>
+</section>
+
+<section class="text">
+  <h2>What the second run changed.</h2>
+  <div class="cols"><p><b>Teachers can overrule it.</b> One key says “that was a question”, another says “not a question”. A tool that is wrong this often must be easy to correct in front of a class.</p>
+  <p><b>Broken sentences are joined.</b> People breathe in the middle of a question. Budd now glues the halves together before it decides. This came after the run, so the number above does not include it.</p>
+  <p><b>Rows can be crossed out later.</b> The list after the lesson lets you drop what was not a question, and the numbers follow.</p></div>
+</section>
+
+<section class="text">
+  <h2>What we would test in a class.</h2>
+  <p class="lead">Four teachers, the same subject, four weeks. Nothing here has happened yet.</p>
+  <ol><li><b>Weeks one and two.</b> Budd only counts. The screen stays dark, so nobody changes anything for it.</li><li><b>Weeks three and four.</b> Two teachers get the hold on the screen, two go on as before.</li><li><b>What we compare.</b> The middle wait, the share of questions that reach the target, and how many different students answer in a lesson, counted by an observer with a seating plan.</li><li><b>What would make us stop.</b> Teachers switching it off, or students saying the screen makes them nervous. We would ask both after every week.</li><li><b>And then without it.</b> What the lamp of the 1980s had gained faded when it was taken away. A fifth week without Budd shows whether ours does too.</li></ol>
+</section>
+
+<section class="text">
+  <h2>Where the facts come from.</h2>
+  <table class="refs"><tbody>
+  <tr><td>About one second after a question, over 300 recordings</td><td><a href="https://doi.org/10.1007/BF01069238">Rowe, 1974</a>, abstract</td></tr>
+  <tr><td>From 8 to 27 words, 76 teachers, before and after</td><td><a href="https://files.eric.ed.gov/fulltext/ED061103.pdf">Rowe, 1972</a>, page 32</td></tr>
+  <tr><td>2.62 seconds with a lamp, 1.19 without, ten teachers each</td><td><a href="https://files.eric.ed.gov/fulltext/ED241482.pdf">Gooding, Swift and Swift, 1984</a></td></tr>
+  <tr><td>Classroom scores fell back when the lamps left</td><td><a href="https://files.eric.ed.gov/fulltext/ED220276.pdf">Swift, 1982</a></td></tr>
+  <tr><td>8 in 100 questions reached three seconds, 140 lessons</td><td><a href="https://doi.org/10.3389/feduc.2026.1931379">Taddese and others, 2026</a></td></tr>
+  <tr><td>No gain for university students, two experiments</td><td><a href="https://doi.org/10.3102/00028312031002397">Duell, 1994</a>, abstract</td></tr>
+  <tr><td>A fixed three seconds is not a good rule for every question</td><td><a href="https://doi.org/10.1080/0305764X.2015.1009365">Ingram and Elliott, 2016</a></td></tr>
+  </tbody></table>
+</section>
+</main>
+<footer class="foot"><p>Named after Mary Budd Rowe, who measured wait time. Not affiliated with her estate or any university.</p><nav aria-label="Footer"><a href="./index.html">Front page</a><a href="./app.html">Open Budd</a></nav></footer>
+</body>
+</html>

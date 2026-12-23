@@ -1,0 +1,368 @@
+{
+ "lesson": "math-2",
+ "synthetic": true,
+ "teacherVoice": "en-US-EricNeural",
+ "durationSec": 122.69,
+ "lines": [
+  {
+   "start": 1.5,
+   "end": 5.62,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Welcome back. We're going to finish area and perimeter today."
+  },
+  {
+   "start": 6.32,
+   "end": 7.91,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Can I have everyone's eyes up here?"
+  },
+  {
+   "start": 9.01,
+   "end": 11.27,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What's the difference between area and perimeter?"
+  },
+  {
+   "start": 12.27,
+   "end": 14.14,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Area is the space inside."
+  },
+  {
+   "start": 14.74,
+   "end": 15.82,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "And perimeter is?"
+  },
+  {
+   "start": 16.42,
+   "end": 18.13,
+   "gap": 0.5,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "The distance around the outside."
+  },
+  {
+   "start": 18.63,
+   "end": 21.18,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Whoever is drawing on the desk, please stop."
+  },
+  {
+   "start": 21.98,
+   "end": 24.09,
+   "gap": 3.5,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How would you find the area of this triangle?"
+  },
+  {
+   "start": 27.59,
+   "end": 29.52,
+   "gap": 0.7,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "Base times height, divided by two."
+  },
+  {
+   "start": 30.22,
+   "end": 31.58,
+   "gap": 5.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Why do we divide by two?"
+  },
+  {
+   "start": 36.58,
+   "end": 39.29,
+   "gap": 0.8,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Because a triangle is half of a rectangle."
+  },
+  {
+   "start": 40.09,
+   "end": 41.48,
+   "gap": 0.4,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Perfect, you see that?"
+  },
+  {
+   "start": 41.88,
+   "end": 43.97,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Where people get stuck is choosing the height."
+  },
+  {
+   "start": 44.87,
+   "end": 46.75,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Is the height always one of the sides?"
+  },
+  {
+   "start": 47.65,
+   "end": 48.56,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Not always."
+  },
+  {
+   "start": 49.16,
+   "end": 50.93,
+   "gap": 2.8,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "When is the height the same as a side?"
+  },
+  {
+   "start": 53.73,
+   "end": 54.75,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "When there's a right angle."
+  },
+  {
+   "start": 55.25,
+   "end": 57.18,
+   "gap": 1.4,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Megan, could you hand me that ruler?"
+  },
+  {
+   "start": 58.58,
+   "end": 62.86,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Thank you. This rectangle is nine inches by four inches."
+  },
+  {
+   "start": 63.46,
+   "end": 64.41,
+   "gap": 1.2,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What is the area?"
+  },
+  {
+   "start": 65.61,
+   "end": 66.48,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Thirty six."
+  },
+  {
+   "start": 67.18,
+   "end": 68.11,
+   "gap": 0.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Thirty six what?"
+  },
+  {
+   "start": 68.41,
+   "end": 69.53,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Square inches."
+  },
+  {
+   "start": 70.13,
+   "end": 74.45,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Units matter. An answer without units is only half an answer."
+  },
+  {
+   "start": 75.45,
+   "end": 77.89,
+   "gap": 4.4,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Can you think of another rectangle with the same area?"
+  },
+  {
+   "start": 82.29,
+   "end": 83.46,
+   "gap": 0.8,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Six by six."
+  },
+  {
+   "start": 84.26,
+   "end": 86.03,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "g",
+   "question": true,
+   "text": "That one is a square, isn't it?"
+  },
+  {
+   "start": 86.83,
+   "end": 88.41,
+   "gap": 0.4,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "A square is a rectangle too."
+  },
+  {
+   "start": 88.81,
+   "end": 90.15,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Aren't you all clever today?"
+  },
+  {
+   "start": 90.85,
+   "end": 92.98,
+   "gap": 1.6,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Which of those two has the smaller perimeter?"
+  },
+  {
+   "start": 94.58,
+   "end": 95.18,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "The square."
+  },
+  {
+   "start": 95.78,
+   "end": 97.59,
+   "gap": 0.9,
+   "who": "S2",
+   "kind": "q",
+   "question": false,
+   "text": "Are we allowed to work with a partner?"
+  },
+  {
+   "start": 98.49,
+   "end": 100.98,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Yes, as long as both of you write it down."
+  },
+  {
+   "start": 101.78,
+   "end": 104.46,
+   "gap": 3.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "If I double both sides, does the area double?"
+  },
+  {
+   "start": 107.46,
+   "end": 108.96,
+   "gap": 0.9,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "No, it gets four times bigger."
+  },
+  {
+   "start": 109.86,
+   "end": 111.52,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Has everybody turned in the homework?"
+  },
+  {
+   "start": 112.32,
+   "end": 116.06,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How much fence do we need for a garden that is ten feet by five feet?"
+  },
+  {
+   "start": 117.16,
+   "end": 117.7,
+   "gap": 0.7,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Thirty feet."
+  },
+  {
+   "start": 118.4,
+   "end": 118.99,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "All good?"
+  },
+  {
+   "start": 119.49,
+   "end": 121.69,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Then let's start on problem number six."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "synthetic": false,
+  "recording": "MIT OpenCourseWare 5.95J, lecture 6, minutes 4:00 to 14:00, CC BY-NC-SA 3.0",
+  "markedBy": "AI model",
+  "note": "Marked by an AI model from the published transcript and the sound level, not by a person and without listening. Rule in eval/PROTOCOL-REAL.md. Local testing only: neither the audio nor its words are included.",
+  "caveat": "One lecture for adults, 12 reference questions. A rough check, not a measure of accuracy in a school class.",
+  "protocol": "eval/PROTOCOL-REAL.md",
+  "reproduce": [
+    "python eval/real_reference.py",
+    "node eval/real.ts"
+  ],
+  "minutes": 10,
+  "stretchesOfSpeech": 143,
+  "questionsAboutTheTopic": {
+    "precision": {
+      "value": 0,
+      "matched": 0,
+      "detected": 14
+    },
+    "recall": {
+      "value": 0,
+      "matched": 0,
+      "reference": 2
+    },
+    "waitErrorMs": {
+      "questions": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "missed": [
+      "invites a group to share an idea",
+      "asks a student how they would find out"
+    ]
+  },
+  "everyQuestionPutToSomeone": {
+    "precision": {
+      "value": 0.2857,
+      "matched": 4,
+      "detected": 14
+    },
+    "recall": {
+      "value": 0.3333,
+      "matched": 4,
+      "reference": 12
+    },
+    "waitErrorMs": {
+      "questions": 4,
+      "median": 258,
+      "p90": 1678,
+      "max": 2206
+    },
+    "missed": [
+      "invites a group to share an idea",
+      "asks a student's name",
+      "asks a student's name",
+      "asks a student's name",
+      "asks a student's name",
+      "asks a student's name",
+      "asks a student how they would find out",
+      "asks the room for questions so far, worded as a statement"
+    ]
+  }
+}

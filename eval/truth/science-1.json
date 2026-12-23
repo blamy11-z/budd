@@ -1,0 +1,377 @@
+{
+ "lesson": "science-1",
+ "synthetic": true,
+ "teacherVoice": "en-US-GuyNeural",
+ "durationSec": 123.68,
+ "lines": [
+  {
+   "start": 1.5,
+   "end": 4.12,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "All right, let's get started with the ice experiment."
+  },
+  {
+   "start": 4.62,
+   "end": 6.08,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Can everybody see the table?"
+  },
+  {
+   "start": 7.08,
+   "end": 9.42,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "I have a glass of water and three cubes of ice."
+  },
+  {
+   "start": 10.22,
+   "end": 13.09,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What do you think will happen to the water level when the ice melts?"
+  },
+  {
+   "start": 13.89,
+   "end": 14.75,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "It will go up."
+  },
+  {
+   "start": 15.35,
+   "end": 16.79,
+   "gap": 4.2,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Why do you think it will go up?"
+  },
+  {
+   "start": 20.99,
+   "end": 23.37,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Because there is more water in the glass."
+  },
+  {
+   "start": 24.07,
+   "end": 25.87,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Does anyone have a different prediction?"
+  },
+  {
+   "start": 26.87,
+   "end": 28.37,
+   "gap": 0.5,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "I think it stays the same."
+  },
+  {
+   "start": 28.87,
+   "end": 33.08,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Interesting. If we watch closely, we can find out who is right."
+  },
+  {
+   "start": 33.98,
+   "end": 35.84,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What state of matter is the ice right now?"
+  },
+  {
+   "start": 36.44,
+   "end": 36.94,
+   "gap": 0.4,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "Solid."
+  },
+  {
+   "start": 37.34,
+   "end": 38.47,
+   "gap": 0.3,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Solid, okay?"
+  },
+  {
+   "start": 38.77,
+   "end": 41.28,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "How the particles move depends on the temperature."
+  },
+  {
+   "start": 41.98,
+   "end": 45.52,
+   "gap": 3.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How are the particles in a solid different from the particles in a gas?"
+  },
+  {
+   "start": 48.82,
+   "end": 51.11,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "They are packed close together in a solid."
+  },
+  {
+   "start": 51.71,
+   "end": 53.45,
+   "gap": 1.2,
+   "who": "teacher",
+   "kind": "g",
+   "question": true,
+   "text": "And they still vibrate, don't they?"
+  },
+  {
+   "start": 54.65,
+   "end": 55.35,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "A little bit."
+  },
+  {
+   "start": 55.85,
+   "end": 57.78,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Emily, can you turn off the lights?"
+  },
+  {
+   "start": 58.88,
+   "end": 61.5,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Write your prediction in your notebook before we go on."
+  },
+  {
+   "start": 62.1,
+   "end": 63.98,
+   "gap": 1.2,
+   "who": "S2",
+   "kind": "q",
+   "question": false,
+   "text": "Do we have to write a full sentence?"
+  },
+  {
+   "start": 65.18,
+   "end": 67.17,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Yes, one full sentence is enough."
+  },
+  {
+   "start": 67.97,
+   "end": 69.67,
+   "gap": 1.5,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Is steam a liquid or a gas?"
+  },
+  {
+   "start": 71.17,
+   "end": 72.02,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "It's a gas."
+  },
+  {
+   "start": 72.72,
+   "end": 73.41,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "You know what?"
+  },
+  {
+   "start": 73.91,
+   "end": 76.48,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "The ice has almost disappeared while we were talking."
+  },
+  {
+   "start": 77.38,
+   "end": 79.95,
+   "gap": 5.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What does that tell us about the temperature of this room?"
+  },
+  {
+   "start": 85.85,
+   "end": 87.42,
+   "gap": 0.8,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "It must be warmer than freezing."
+  },
+  {
+   "start": 88.22,
+   "end": 90.48,
+   "gap": 0.4,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "And freezing is how many degrees Fahrenheit?"
+  },
+  {
+   "start": 90.88,
+   "end": 91.54,
+   "gap": 0.5,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Thirty two."
+  },
+  {
+   "start": 92.04,
+   "end": 93.81,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Did you all bring your lab goggles?"
+  },
+  {
+   "start": 94.71,
+   "end": 96.14,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Mine are in my locker."
+  },
+  {
+   "start": 96.74,
+   "end": 98.93,
+   "gap": 2.2,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Where did the energy to melt the ice come from?"
+  },
+  {
+   "start": 101.13,
+   "end": 102.09,
+   "gap": 0.7,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "From the air around it."
+  },
+  {
+   "start": 102.79,
+   "end": 104.11,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "What a great observation."
+  },
+  {
+   "start": 105.21,
+   "end": 106.63,
+   "gap": 1.2,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Did the water level change?"
+  },
+  {
+   "start": 107.83,
+   "end": 109.5,
+   "gap": 0.4,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "No, it stayed the same."
+  },
+  {
+   "start": 109.9,
+   "end": 112.02,
+   "gap": 3.8,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How could we explain that to a fourth grader?"
+  },
+  {
+   "start": 115.82,
+   "end": 118.31,
+   "gap": 0.9,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Floating ice already pushes the water up."
+  },
+  {
+   "start": 119.21,
+   "end": 120.07,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Any questions?"
+  },
+  {
+   "start": 120.77,
+   "end": 122.68,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Please leave your glasses on the back table."
+  }
+ ]
+}

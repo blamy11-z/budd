@@ -1,0 +1,377 @@
+{
+ "lesson": "reading-2",
+ "synthetic": true,
+ "teacherVoice": "en-US-AvaNeural",
+ "durationSec": 116.75,
+ "lines": [
+  {
+   "start": 1.5,
+   "end": 3.69,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "I'm going to read this poem out loud twice."
+  },
+  {
+   "start": 4.29,
+   "end": 5.47,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Can you all hear me in the back?"
+  },
+  {
+   "start": 6.47,
+   "end": 10.83,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "The first time, just listen. The second time, underline what you like."
+  },
+  {
+   "start": 11.73,
+   "end": 13.13,
+   "gap": 3.7,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What picture did you see in your head?"
+  },
+  {
+   "start": 16.83,
+   "end": 18.58,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "An empty baseball field."
+  },
+  {
+   "start": 19.28,
+   "end": 20.65,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Which words made you see that?"
+  },
+  {
+   "start": 21.65,
+   "end": 22.87,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Dust and bleachers."
+  },
+  {
+   "start": 23.47,
+   "end": 24.57,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Does this poem rhyme?"
+  },
+  {
+   "start": 25.37,
+   "end": 25.77,
+   "gap": 0.4,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "No."
+  },
+  {
+   "start": 26.17,
+   "end": 27.42,
+   "gap": 4.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "So what makes it a poem?"
+  },
+  {
+   "start": 32.32,
+   "end": 34.77,
+   "gap": 0.9,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "The lines are short and it has a rhythm."
+  },
+  {
+   "start": 35.67,
+   "end": 36.34,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "How about that?"
+  },
+  {
+   "start": 36.84,
+   "end": 40.79,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "When a poem doesn't rhyme or follow a pattern, we call it free verse."
+  },
+  {
+   "start": 41.49,
+   "end": 42.76,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Who do you think the speaker is?"
+  },
+  {
+   "start": 43.86,
+   "end": 45.14,
+   "gap": 0.8,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Maybe an old player."
+  },
+  {
+   "start": 45.94,
+   "end": 46.67,
+   "gap": 0.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "An old player?"
+  },
+  {
+   "start": 46.97,
+   "end": 48.66,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Because he remembers the crowd."
+  },
+  {
+   "start": 49.26,
+   "end": 51.07,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "g",
+   "question": true,
+   "text": "He sounds like he misses it, doesn't he?"
+  },
+  {
+   "start": 51.77,
+   "end": 52.39,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "Yeah, a lot."
+  },
+  {
+   "start": 52.89,
+   "end": 54.93,
+   "gap": 1.4,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Hannah, would you move over a little, please?"
+  },
+  {
+   "start": 56.33,
+   "end": 58.26,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Look at the word echo in the third line."
+  },
+  {
+   "start": 59.06,
+   "end": 61.02,
+   "gap": 3.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Why did the poet repeat it three times?"
+  },
+  {
+   "start": 64.02,
+   "end": 65.74,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "It sounds like a real echo."
+  },
+  {
+   "start": 66.44,
+   "end": 68.75,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "How a poem sounds is part of what it means."
+  },
+  {
+   "start": 69.35,
+   "end": 71.61,
+   "gap": 1.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What's another word that sounds like what it means?"
+  },
+  {
+   "start": 72.91,
+   "end": 73.29,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "Buzz."
+  },
+  {
+   "start": 73.79,
+   "end": 74.44,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Any others?"
+  },
+  {
+   "start": 75.04,
+   "end": 75.58,
+   "gap": 0.7,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Crash."
+  },
+  {
+   "start": 76.28,
+   "end": 77.46,
+   "gap": 0.9,
+   "who": "S1",
+   "kind": "q",
+   "question": false,
+   "text": "Is hiccup one of them?"
+  },
+  {
+   "start": 78.36,
+   "end": 80.6,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "It sure is. That was a good one."
+  },
+  {
+   "start": 81.4,
+   "end": 82.36,
+   "gap": 0.4,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Isn't language fun?"
+  },
+  {
+   "start": 82.76,
+   "end": 84.49,
+   "gap": 2.5,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How does the last line change the mood?"
+  },
+  {
+   "start": 86.99,
+   "end": 88.27,
+   "gap": 0.8,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "It gets hopeful again."
+  },
+  {
+   "start": 89.07,
+   "end": 90.47,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Did I give you the handout already?"
+  },
+  {
+   "start": 91.47,
+   "end": 94.01,
+   "gap": 5.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "If you could ask the poet one thing, what would it be?"
+  },
+  {
+   "start": 99.31,
+   "end": 100.78,
+   "gap": 0.7,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "I'd ask if it was a true story."
+  },
+  {
+   "start": 101.48,
+   "end": 104.64,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Whatever you ask, make it something the poem doesn't answer."
+  },
+  {
+   "start": 105.54,
+   "end": 107.36,
+   "gap": 1.5,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Do you like this poem more than the last one?"
+  },
+  {
+   "start": 108.86,
+   "end": 110.98,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Yes, it's easier to picture."
+  },
+  {
+   "start": 111.58,
+   "end": 111.93,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Got it?"
+  },
+  {
+   "start": 112.43,
+   "end": 115.75,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Write your own six lines tonight, and don't worry about rhyme."
+  }
+ ]
+}

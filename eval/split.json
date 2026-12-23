@@ -1,0 +1,6 @@
+{
+  "note": "Fixed before any tuning or measuring. Every subject has one lesson in each half and every lesson has its own teacher voice, so no teacher voice is in both halves.",
+  "tune": ["math-1", "science-1", "history-1", "reading-1"],
+  "heldOut": ["math-2", "science-2", "history-2", "reading-2"],
+  "conditions": ["clean", "snr20", "snr10"]
+}

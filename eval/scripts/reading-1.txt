@@ -1,0 +1,42 @@
+# Short story, grade 4. Fictional class.
+teacher: en-US-ChristopherNeural
+Ts 0.8 | Let's open our books to chapter three, The Lost Kite.
+Tm 1.2 | Would someone close the door, please?
+Tq 1.0 | Where does the story take place?
+S1s 0.6 | At a beach in Maine.
+Tq 3.2 | What words did the author use to show us it was cold?
+S2s 0.7 | She said the wind had teeth.
+Tr 0.4 | Isn't that a great line?
+Tq 0.8 | What does it mean when we say the wind has teeth?
+S3s 0.5 | It feels like it bites you.
+Ts 0.7 | We call that a metaphor.
+Tq 1.2 | Who is telling the story?
+S1s 0.6 | Olivia is.
+Tq 4.0 | How would the story change if her brother told it?
+S2s 0.8 | He would probably say it was her fault.
+Ts 0.9 | When Olivia lets go of the string, everything changes.
+Tq 0.5 | Did she let go on purpose?
+S3s 0.7 | I think it was an accident.
+Tq 2.4 | What in the text makes you say that?
+S3s 0.6 | It says her fingers slipped.
+Tr 0.3 | See?
+Ts 1.0 | Good readers go back and find the evidence.
+S2q 0.9 | Can I read the next page?
+Ts 0.6 | Sure, go ahead and read it nice and loud.
+S2s 1.3 | The kite climbed over the lighthouse and was gone.
+Tq 5.2 | Why do you think the author ends the chapter there?
+S1s 0.7 | So we want to keep reading.
+Tg 0.9 | That's called a cliffhanger, isn't it?
+S3s 0.5 | Yeah.
+Tm 1.1 | Are you two finished talking?
+Tq 0.7 | Can you find one more clue about the weather?
+S1s 0.8 | The sky was the color of slate.
+Ts 0.6 | What color slate is doesn't matter as much as how it feels.
+Tq 3.0 | What feeling do you get from that sentence?
+S2s 0.6 | It feels kind of lonely.
+Tq 1.0 | Have you ever lost something you really cared about?
+S3s 0.9 | I lost my grandpa's watch.
+Tr 0.6 | Does everybody understand?
+Ts 0.8 | Tonight, please write three sentences from the brother's point of view.
+Tm 1.0 | Who still needs a copy of the book?
+Ts 1.0 | All right, line up for lunch.

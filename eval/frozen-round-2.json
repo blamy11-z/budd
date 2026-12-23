@@ -1,0 +1,13 @@
+{
+  "src/engine/classify.ts": "630e4ab9148fdc23",
+  "src/engine/engine.ts": "6c42e2fa83501051",
+  "src/listen/segmenter.ts": "3eea3ae4723a9d11",
+  "src/listen/level.ts": "88d98f2f821a8eb3",
+  "src/listen/models.ts": "778d37004be1e55e",
+  "src/listen/pipeline.ts": "c6c7e71e4e61bda9",
+  "src/listen/recognizer.ts": "0cbcc63714b86c78",
+  "eval/split.json": "d475b93b74f9e341",
+  "eval/PROTOCOL.md": "da56809666ffe82f",
+  "eval/PROTOCOL-ROOM.md": "d0446aa0793f942d",
+  "eval/truth-real/room.json": "26154026c442e29d"
+}

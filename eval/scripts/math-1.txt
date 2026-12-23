@@ -1,0 +1,43 @@
+# Fractions, grade 5. Fictional class.
+teacher: en-US-JennyNeural
+Ts 0.6 | Good morning, everyone. Today we are going to compare fractions.
+Tm 1.4 | Can you put your phones away, please?
+Ts 0.9 | Take a look at the two fractions on the board.
+Tq 1.1 | Which one is bigger, three quarters or five eighths?
+S1s 0.7 | Three quarters.
+Tq 3.6 | How do you know that three quarters is bigger?
+S1s 0.5 | Because three quarters is the same as six eighths.
+Tr 0.4 | Nice, right?
+Ts 0.8 | When the denominators match, we only need to compare the numerators.
+Tq 0.9 | What is the numerator in five eighths?
+S2s 0.6 | Five.
+Ts 1.2 | What Marcus just did is called finding a common denominator.
+Tq 4.8 | So what would happen if the denominators were seven and nine?
+S3s 0.8 | You could use sixty three.
+Tq 0.3 | Where does sixty three come from?
+Ts 1.0 | Think about the times tables.
+S3s 0.5 | Seven times nine.
+Tr 0.7 | Does that make sense?
+Ts 0.5 | Okay, let's try another one.
+Tq 1.3 | Is one half greater than four sevenths?
+S2s 0.9 | No, it's a little bit less.
+Tq 2.6 | Can anyone explain why it is less?
+S1s 0.4 | Half of seven is three and a half.
+Tg 1.0 | So four sevenths is more than half, isn't it?
+S2s 0.6 | Yes.
+Tm 1.6 | Tyler, would you please sit down?
+Ts 0.7 | We have ten minutes left.
+Tq 0.7 | How many eighths are in two wholes?
+S1s 0.6 | Sixteen.
+S3q 0.8 | Can I use my calculator?
+Ts 1.5 | Not today, just pencil and paper.
+Tq 5.4 | What do you notice about all of these answers?
+S2s 0.7 | They are all bigger than one.
+Tm 0.9 | Who wants to hand out the worksheets?
+S3s 0.5 | I can do it.
+Tq 3.1 | Could you write a fraction between one third and one half?
+S1s 0.6 | Maybe two fifths.
+Tr 0.6 | How cool is that?
+Tq 1.9 | And two fifths as a decimal is what?
+S2s 0.8 | Zero point four.
+Ts 1.0 | Great work today. Finish the last three problems at home.

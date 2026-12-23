@@ -1,0 +1,43 @@
+# Poetry, grade 7. Fictional class.
+teacher: en-US-AvaNeural
+Ts 0.6 | I'm going to read this poem out loud twice.
+Tm 1.0 | Can you all hear me in the back?
+Ts 0.9 | The first time, just listen. The second time, underline what you like.
+Tq 3.7 | What picture did you see in your head?
+S1s 0.7 | An empty baseball field.
+Tq 1.0 | Which words made you see that?
+S2s 0.6 | Dust and bleachers.
+Tq 0.8 | Does this poem rhyme?
+S3s 0.4 | No.
+Tq 4.9 | So what makes it a poem?
+S1s 0.9 | The lines are short and it has a rhythm.
+Tr 0.5 | How about that?
+Ts 0.7 | When a poem doesn't rhyme or follow a pattern, we call it free verse.
+Tq 1.1 | Who do you think the speaker is?
+S2s 0.8 | Maybe an old player.
+Tq 0.3 | An old player?
+S2s 0.6 | Because he remembers the crowd.
+Tg 0.7 | He sounds like he misses it, doesn't he?
+S3s 0.5 | Yeah, a lot.
+Tm 1.4 | Hannah, would you move over a little, please?
+Ts 0.8 | Look at the word echo in the third line.
+Tq 3.0 | Why did the poet repeat it three times?
+S1s 0.7 | It sounds like a real echo.
+Ts 0.6 | How a poem sounds is part of what it means.
+Tq 1.3 | What's another word that sounds like what it means?
+S3s 0.5 | Buzz.
+Tq 0.6 | Any others?
+S2s 0.7 | Crash.
+S1q 0.9 | Is hiccup one of them?
+Ts 0.8 | It sure is. That was a good one.
+Tr 0.4 | Isn't language fun?
+Tq 2.5 | How does the last line change the mood?
+S2s 0.8 | It gets hopeful again.
+Tm 1.0 | Did I give you the handout already?
+Tq 5.3 | If you could ask the poet one thing, what would it be?
+S3s 0.7 | I'd ask if it was a true story.
+Ts 0.9 | Whatever you ask, make it something the poem doesn't answer.
+Tq 1.5 | Do you like this poem more than the last one?
+S1s 0.6 | Yes, it's easier to picture.
+Tr 0.5 | Got it?
+Ts 1.0 | Write your own six lines tonight, and don't worry about rhyme.

@@ -1,0 +1,436 @@
+{
+ "format": "budd-lesson",
+ "version": 1,
+ "title": "Area and perimeter, grade 6",
+ "synthetic": true,
+ "segments": [
+  {
+   "id": 1,
+   "start": 1.514,
+   "end": 2.22,
+   "text": "Welcome back welcome back welcome back welcome back welcome back welcome back welcome",
+   "speaker": "unknown"
+  },
+  {
+   "id": 2,
+   "start": 3.274,
+   "end": 5.612,
+   "text": "We're going to finish area and perimeter today",
+   "speaker": "unknown"
+  },
+  {
+   "id": 3,
+   "start": 6.378,
+   "end": 7.916,
+   "text": "Can I have everyone's eyes up here?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 4,
+   "start": 9.034,
+   "end": 11.276,
+   "text": "What's the difference between area and perimeter?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 5,
+   "start": 12.298,
+   "end": 12.46,
+   "text": "Every area",
+   "speaker": "unknown"
+  },
+  {
+   "id": 6,
+   "start": 12.842,
+   "end": 14.22,
+   "text": "That is the space inside.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 7,
+   "start": 14.762,
+   "end": 15.948,
+   "text": "And perimeter is",
+   "speaker": "unknown"
+  },
+  {
+   "id": 8,
+   "start": 16.458,
+   "end": 18.188,
+   "text": "The distance around the outside",
+   "speaker": "unknown"
+  },
+  {
+   "id": 9,
+   "start": 18.666,
+   "end": 20.236,
+   "text": "Whoever is drawing on the desk",
+   "speaker": "unknown"
+  },
+  {
+   "id": 10,
+   "start": 20.554,
+   "end": 21.132,
+   "text": "Please stop",
+   "speaker": "unknown"
+  },
+  {
+   "id": 11,
+   "start": 22.026,
+   "end": 24.14,
+   "text": "How would you find the area of this triangle?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 12,
+   "start": 27.594,
+   "end": 29.548,
+   "text": "Ace times height divided by 2",
+   "speaker": "unknown"
+  },
+  {
+   "id": 13,
+   "start": 30.25,
+   "end": 31.596,
+   "text": "Why do we divide by two?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 14,
+   "start": 36.778,
+   "end": 39.532,
+   "text": "Because the triangle is half of a rectangle.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 15,
+   "start": 40.138,
+   "end": 40.46,
+   "text": "Perfect.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 16,
+   "start": 40.81,
+   "end": 41.42,
+   "text": "You see that",
+   "speaker": "unknown"
+  },
+  {
+   "id": 17,
+   "start": 41.898,
+   "end": 43.98,
+   "text": "Where people get stuck is choosing the height",
+   "speaker": "unknown"
+  },
+  {
+   "id": 18,
+   "start": 44.874,
+   "end": 46.764,
+   "text": "Is the height always one of the sides?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 19,
+   "start": 47.658,
+   "end": 48.524,
+   "text": "Not always.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 20,
+   "start": 49.162,
+   "end": 50.956,
+   "text": "When is the height the same as a side?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 21,
+   "start": 53.738,
+   "end": 54.796,
+   "text": "When there's a right angle",
+   "speaker": "unknown"
+  },
+  {
+   "id": 22,
+   "start": 55.274,
+   "end": 55.724,
+   "text": "Megan",
+   "speaker": "unknown"
+  },
+  {
+   "id": 23,
+   "start": 56.01,
+   "end": 57.26,
+   "text": "Could you hand me that ruler?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 24,
+   "start": 58.634,
+   "end": 59.116,
+   "text": "Thank you.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 25,
+   "start": 60.106,
+   "end": 62.86,
+   "text": "This rectangle is 9 inches by 4 inches",
+   "speaker": "unknown"
+  },
+  {
+   "id": 26,
+   "start": 63.466,
+   "end": 64.396,
+   "text": "What is the area?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 27,
+   "start": 65.642,
+   "end": 66.348,
+   "text": "Thirty six.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 28,
+   "start": 67.242,
+   "end": 68.076,
+   "text": "Thirty six, what?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 29,
+   "start": 68.618,
+   "end": 69.548,
+   "text": "Squaring chest.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 30,
+   "start": 70.154,
+   "end": 70.924,
+   "text": "Units matter",
+   "speaker": "unknown"
+  },
+  {
+   "id": 31,
+   "start": 71.914,
+   "end": 74.444,
+   "text": "An answer without units is only half an answer.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 32,
+   "start": 75.498,
+   "end": 77.964,
+   "text": "Can you think of another rectangle with the same area?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 33,
+   "start": 82.41,
+   "end": 83.436,
+   "text": "Six by six.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 34,
+   "start": 84.298,
+   "end": 85.996,
+   "text": "That one is a square, isn't it?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 35,
+   "start": 87.05,
+   "end": 88.46,
+   "text": "Square is a rectangle, too.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 36,
+   "start": 88.81,
+   "end": 90.188,
+   "text": "Aren't you all clever today?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 37,
+   "start": 90.858,
+   "end": 92.972,
+   "text": "Which of those two has the smaller perimeter?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 38,
+   "start": 94.602,
+   "end": 95.148,
+   "text": "The square.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 39,
+   "start": 95.786,
+   "end": 97.612,
+   "text": "I will now to work with the partner",
+   "speaker": "unknown"
+  },
+  {
+   "id": 40,
+   "start": 98.506,
+   "end": 100.94,
+   "text": "Yes, as long as both of you write it down.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 41,
+   "start": 101.802,
+   "end": 104.46,
+   "text": "If I double both sides, does the area double?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 42,
+   "start": 107.466,
+   "end": 108.94,
+   "text": "Now it gets four times bigger.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 43,
+   "start": 109.898,
+   "end": 111.404,
+   "text": "Has everybody turned in the homework?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 44,
+   "start": 112.362,
+   "end": 116.076,
+   "text": "How much fence do we need for a garden that is 10 feet by 5 feet?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 45,
+   "start": 117.194,
+   "end": 117.836,
+   "text": "Thirty feet.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 46,
+   "start": 118.41,
+   "end": 118.924,
+   "text": "All good.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 47,
+   "start": 119.53,
+   "end": 121.708,
+   "text": "Then let's start on problem number six",
+   "speaker": "unknown"
+  }
+ ],
+ "summary": {
+  "durationSec": 122.69,
+  "questions": [
+   {
+    "id": 4,
+    "text": "What's the difference between area and perimeter?",
+    "askedAt": 11.276,
+    "waited": 1.022,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 7,
+    "text": "And perimeter is",
+    "askedAt": 15.948,
+    "waited": 0.51,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 11,
+    "text": "How would you find the area of this triangle?",
+    "askedAt": 24.14,
+    "waited": 3.454,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 13,
+    "text": "Why do we divide by two?",
+    "askedAt": 31.596,
+    "waited": 5.182,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 18,
+    "text": "Is the height always one of the sides?",
+    "askedAt": 46.764,
+    "waited": 0.894,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 20,
+    "text": "When is the height the same as a side?",
+    "askedAt": 50.956,
+    "waited": 2.782,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 26,
+    "text": "What is the area?",
+    "askedAt": 64.396,
+    "waited": 1.246,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 28,
+    "text": "Thirty six, what?",
+    "askedAt": 68.076,
+    "waited": 0.542,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 32,
+    "text": "Can you think of another rectangle with the same area?",
+    "askedAt": 77.964,
+    "waited": 4.446,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 34,
+    "text": "That one is a square, isn't it?",
+    "askedAt": 85.996,
+    "waited": 1.054,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 37,
+    "text": "Which of those two has the smaller perimeter?",
+    "askedAt": 92.972,
+    "waited": 1.63,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 41,
+    "text": "If I double both sides, does the area double?",
+    "askedAt": 104.46,
+    "waited": 3.006,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 44,
+    "text": "How much fence do we need for a garden that is 10 feet by 5 feet?",
+    "askedAt": 116.076,
+    "waited": 1.118,
+    "endedBy": "unknown"
+   }
+  ],
+  "medianWait": 1.246,
+  "heldShare": 0.3076923076923077,
+  "target": 3
+ }
+}

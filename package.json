@@ -1,0 +1,32 @@
+{
+  "name": "budd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser tab that hears a teacher's question end and keeps the class quiet for three seconds.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval:tune": "node eval/run.ts moonshine-tiny math-1,science-1,history-1,reading-1 && node eval/score.ts moonshine-tiny tune",
+    "eval:held-out": "node eval/run.ts moonshine-tiny math-2,science-2,history-2,reading-2 --held-out && node eval/report.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "@types/audioworklet": "^0.0.103",
+    "@types/node": "^26.6.12",
+    "@webgpu/types": "^0.1.74",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

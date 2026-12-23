@@ -1,0 +1,42 @@
+# Area and perimeter, grade 6. Fictional class.
+teacher: en-US-EricNeural
+Ts 0.7 | Welcome back. We're going to finish area and perimeter today.
+Tm 1.1 | Can I have everyone's eyes up here?
+Tq 1.0 | What's the difference between area and perimeter?
+S1s 0.6 | Area is the space inside.
+Tq 0.6 | And perimeter is?
+S2s 0.5 | The distance around the outside.
+Ts 0.8 | Whoever is drawing on the desk, please stop.
+Tq 3.5 | How would you find the area of this triangle?
+S3s 0.7 | Base times height, divided by two.
+Tq 5.0 | Why do we divide by two?
+S1s 0.8 | Because a triangle is half of a rectangle.
+Tr 0.4 | Perfect, you see that?
+Ts 0.9 | Where people get stuck is choosing the height.
+Tq 0.9 | Is the height always one of the sides?
+S2s 0.6 | Not always.
+Tq 2.8 | When is the height the same as a side?
+S3s 0.5 | When there's a right angle.
+Tm 1.4 | Megan, could you hand me that ruler?
+Ts 0.6 | Thank you. This rectangle is nine inches by four inches.
+Tq 1.2 | What is the area?
+S1s 0.7 | Thirty six.
+Tq 0.3 | Thirty six what?
+S1s 0.6 | Square inches.
+Ts 1.0 | Units matter. An answer without units is only half an answer.
+Tq 4.4 | Can you think of another rectangle with the same area?
+S2s 0.8 | Six by six.
+Tg 0.8 | That one is a square, isn't it?
+S3s 0.4 | A square is a rectangle too.
+Tr 0.7 | Aren't you all clever today?
+Tq 1.6 | Which of those two has the smaller perimeter?
+S1s 0.6 | The square.
+S2q 0.9 | Are we allowed to work with a partner?
+Ts 0.8 | Yes, as long as both of you write it down.
+Tq 3.0 | If I double both sides, does the area double?
+S3s 0.9 | No, it gets four times bigger.
+Tm 0.8 | Has everybody turned in the homework?
+Tq 1.1 | How much fence do we need for a garden that is ten feet by five feet?
+S2s 0.7 | Thirty feet.
+Tr 0.5 | All good?
+Ts 1.0 | Then let's start on problem number six.

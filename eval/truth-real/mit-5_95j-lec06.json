@@ -1,0 +1,93 @@
+{
+ "recording": "MIT OpenCourseWare 5.95J, lecture 6, minutes 4:00 to 14:00, CC BY-NC-SA 3.0",
+ "synthetic": false,
+ "markedBy": "AI model",
+ "note": "Marked by an AI model from the published transcript and the sound level, not by a person and without listening. Rule in eval/PROTOCOL-REAL.md. Local testing only: neither the audio nor its words are included.",
+ "durationSec": 600.0,
+ "questions": [
+  {
+   "label": "lesson",
+   "about": "invites a group to share an idea",
+   "roughEnd": 12.4,
+   "end": 12.36,
+   "wait": 0.36
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 23.4,
+   "end": 23.38,
+   "wait": 0.28
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 58.8,
+   "end": 58.38,
+   "wait": 0.42
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name again",
+   "roughEnd": 60.8,
+   "end": 60.78,
+   "wait": 0.48
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 129.8,
+   "end": 129.4,
+   "wait": 1.3
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name again",
+   "roughEnd": 131.6,
+   "end": 131.42,
+   "wait": 0.74
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 176.3,
+   "end": 176.12,
+   "wait": 0.38
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 217.6,
+   "end": 217.42,
+   "wait": 0.24
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 266.2,
+   "end": 266.04,
+   "wait": 1.2
+  },
+  {
+   "label": "any",
+   "about": "asks a student's name",
+   "roughEnd": 322.9,
+   "end": 322.86,
+   "wait": 3.1
+  },
+  {
+   "label": "lesson",
+   "about": "asks a student how they would find out",
+   "roughEnd": 391.3,
+   "end": 391.72,
+   "wait": 0.6
+  },
+  {
+   "label": "any",
+   "about": "asks the room for questions so far, worded as a statement",
+   "roughEnd": 528.0,
+   "end": 527.56,
+   "wait": 3.12
+  }
+ ]
+}

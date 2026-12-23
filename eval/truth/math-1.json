@@ -1,0 +1,377 @@
+{
+ "lesson": "math-1",
+ "synthetic": true,
+ "teacherVoice": "en-US-JennyNeural",
+ "durationSec": 125.59,
+ "lines": [
+  {
+   "start": 1.5,
+   "end": 5.9,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Good morning, everyone. Today we are going to compare fractions."
+  },
+  {
+   "start": 6.5,
+   "end": 8.34,
+   "gap": 1.4,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Can you put your phones away, please?"
+  },
+  {
+   "start": 9.74,
+   "end": 11.79,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Take a look at the two fractions on the board."
+  },
+  {
+   "start": 12.69,
+   "end": 15.34,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Which one is bigger, three quarters or five eighths?"
+  },
+  {
+   "start": 16.44,
+   "end": 17.38,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Three quarters."
+  },
+  {
+   "start": 18.08,
+   "end": 19.87,
+   "gap": 3.6,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How do you know that three quarters is bigger?"
+  },
+  {
+   "start": 23.47,
+   "end": 26.57,
+   "gap": 0.5,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Because three quarters is the same as six eighths."
+  },
+  {
+   "start": 27.07,
+   "end": 28.12,
+   "gap": 0.4,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Nice, right?"
+  },
+  {
+   "start": 28.52,
+   "end": 32.01,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "When the denominators match, we only need to compare the numerators."
+  },
+  {
+   "start": 32.81,
+   "end": 34.53,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What is the numerator in five eighths?"
+  },
+  {
+   "start": 35.43,
+   "end": 35.92,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Five."
+  },
+  {
+   "start": 36.52,
+   "end": 39.43,
+   "gap": 1.2,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "What Marcus just did is called finding a common denominator."
+  },
+  {
+   "start": 40.63,
+   "end": 43.36,
+   "gap": 4.8,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "So what would happen if the denominators were seven and nine?"
+  },
+  {
+   "start": 48.16,
+   "end": 49.39,
+   "gap": 0.8,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "You could use sixty three."
+  },
+  {
+   "start": 50.19,
+   "end": 51.68,
+   "gap": 0.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Where does sixty three come from?"
+  },
+  {
+   "start": 51.98,
+   "end": 53.44,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Think about the times tables."
+  },
+  {
+   "start": 54.44,
+   "end": 55.48,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "Seven times nine."
+  },
+  {
+   "start": 55.98,
+   "end": 57.05,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Does that make sense?"
+  },
+  {
+   "start": 57.75,
+   "end": 59.46,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Okay, let's try another one."
+  },
+  {
+   "start": 59.96,
+   "end": 61.91,
+   "gap": 1.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Is one half greater than four sevenths?"
+  },
+  {
+   "start": 63.21,
+   "end": 65.02,
+   "gap": 0.9,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "No, it's a little bit less."
+  },
+  {
+   "start": 65.92,
+   "end": 67.79,
+   "gap": 2.6,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Can anyone explain why it is less?"
+  },
+  {
+   "start": 70.39,
+   "end": 72.73,
+   "gap": 0.4,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Half of seven is three and a half."
+  },
+  {
+   "start": 73.13,
+   "end": 75.63,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "g",
+   "question": true,
+   "text": "So four sevenths is more than half, isn't it?"
+  },
+  {
+   "start": 76.63,
+   "end": 77.05,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Yes."
+  },
+  {
+   "start": 77.65,
+   "end": 79.37,
+   "gap": 1.6,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Tyler, would you please sit down?"
+  },
+  {
+   "start": 80.97,
+   "end": 82.29,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "We have ten minutes left."
+  },
+  {
+   "start": 82.99,
+   "end": 84.59,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "How many eighths are in two wholes?"
+  },
+  {
+   "start": 85.29,
+   "end": 86.08,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Sixteen."
+  },
+  {
+   "start": 86.68,
+   "end": 87.92,
+   "gap": 0.8,
+   "who": "S3",
+   "kind": "q",
+   "question": false,
+   "text": "Can I use my calculator?"
+  },
+  {
+   "start": 88.72,
+   "end": 90.95,
+   "gap": 1.5,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Not today, just pencil and paper."
+  },
+  {
+   "start": 92.45,
+   "end": 94.49,
+   "gap": 5.4,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What do you notice about all of these answers?"
+  },
+  {
+   "start": 99.89,
+   "end": 101.41,
+   "gap": 0.7,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "They are all bigger than one."
+  },
+  {
+   "start": 102.11,
+   "end": 103.67,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Who wants to hand out the worksheets?"
+  },
+  {
+   "start": 104.57,
+   "end": 105.23,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "I can do it."
+  },
+  {
+   "start": 105.73,
+   "end": 108.43,
+   "gap": 3.1,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Could you write a fraction between one third and one half?"
+  },
+  {
+   "start": 111.53,
+   "end": 112.81,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Maybe two fifths."
+  },
+  {
+   "start": 113.41,
+   "end": 114.33,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "How cool is that?"
+  },
+  {
+   "start": 114.93,
+   "end": 116.83,
+   "gap": 1.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "And two fifths as a decimal is what?"
+  },
+  {
+   "start": 118.73,
+   "end": 119.92,
+   "gap": 0.8,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "Zero point four."
+  },
+  {
+   "start": 120.72,
+   "end": 124.59,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Great work today. Finish the last three problems at home."
+  }
+ ]
+}

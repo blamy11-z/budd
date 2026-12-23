@@ -1,0 +1,436 @@
+{
+ "format": "budd-lesson",
+ "version": 1,
+ "title": "Poetry, grade 7",
+ "synthetic": true,
+ "segments": [
+  {
+   "id": 1,
+   "start": 1.514,
+   "end": 3.66,
+   "text": "I'm going to read this poem out loud twice",
+   "speaker": "unknown"
+  },
+  {
+   "id": 2,
+   "start": 4.362,
+   "end": 5.452,
+   "text": "Can you all hear me in the back?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 3,
+   "start": 6.538,
+   "end": 8.3,
+   "text": "The first time just listen",
+   "speaker": "unknown"
+  },
+  {
+   "id": 4,
+   "start": 8.746,
+   "end": 10.764,
+   "text": "The second time, underline what you like.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 5,
+   "start": 11.754,
+   "end": 13.132,
+   "text": "What picture did you see in your head?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 6,
+   "start": 17.322,
+   "end": 18.572,
+   "text": "In today's bar field.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 7,
+   "start": 19.338,
+   "end": 20.588,
+   "text": "Which words made you see that?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 8,
+   "start": 21.674,
+   "end": 22.892,
+   "text": "Dust and bleachers.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 9,
+   "start": 23.53,
+   "end": 24.588,
+   "text": "Does this poem rhyme?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 10,
+   "start": 25.386,
+   "end": 25.772,
+   "text": "No.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 11,
+   "start": 26.218,
+   "end": 27.436,
+   "text": "So what makes it a poem?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 12,
+   "start": 32.362,
+   "end": 34.764,
+   "text": "The lines are short and it has a rhythm",
+   "speaker": "unknown"
+  },
+  {
+   "id": 13,
+   "start": 35.722,
+   "end": 36.332,
+   "text": "How about that",
+   "speaker": "unknown"
+  },
+  {
+   "id": 14,
+   "start": 36.906,
+   "end": 39.372,
+   "text": "When a poem doesn't rhyme or follow a pattern,",
+   "speaker": "unknown"
+  },
+  {
+   "id": 15,
+   "start": 39.626,
+   "end": 40.78,
+   "text": "We call it free verse.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 16,
+   "start": 41.578,
+   "end": 42.796,
+   "text": "Who do you think the speaker is?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 17,
+   "start": 43.882,
+   "end": 45.228,
+   "text": "Maybe an old player.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 18,
+   "start": 45.994,
+   "end": 48.716,
+   "text": "And old player because you remember the crowd",
+   "speaker": "unknown"
+  },
+  {
+   "id": 19,
+   "start": 49.29,
+   "end": 51.116,
+   "text": "He sounds like he misses it, doesn't he?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 20,
+   "start": 51.786,
+   "end": 52.3,
+   "text": "Yo, what?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 21,
+   "start": 52.938,
+   "end": 54.924,
+   "text": "Hannah, would you move over a little, please?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 22,
+   "start": 56.394,
+   "end": 58.22,
+   "text": "Look at the word echo in the third line.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 23,
+   "start": 59.082,
+   "end": 61.004,
+   "text": "Why did the poet repeat it three times?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 24,
+   "start": 64.042,
+   "end": 65.772,
+   "text": "It sounds like a real echo.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 25,
+   "start": 66.538,
+   "end": 68.78,
+   "text": "How a poem sounds as part of what it means.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 26,
+   "start": 69.354,
+   "end": 71.628,
+   "text": "What's another word that sounds like what it means?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 27,
+   "start": 72.938,
+   "end": 73.228,
+   "text": "But",
+   "speaker": "unknown"
+  },
+  {
+   "id": 28,
+   "start": 73.834,
+   "end": 74.444,
+   "text": "Any others?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 29,
+   "start": 75.146,
+   "end": 75.596,
+   "text": "Class.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 30,
+   "start": 76.298,
+   "end": 77.516,
+   "text": "Is hiccup one of them?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 31,
+   "start": 78.378,
+   "end": 79.212,
+   "text": "It sure is.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 32,
+   "start": 79.69,
+   "end": 80.588,
+   "text": "That was a good one.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 33,
+   "start": 81.45,
+   "end": 82.38,
+   "text": "Is a language fun?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 34,
+   "start": 82.826,
+   "end": 84.492,
+   "text": "How does the last line change the mood?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 35,
+   "start": 87.178,
+   "end": 88.268,
+   "text": "It gets hopeful again.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 36,
+   "start": 89.098,
+   "end": 90.508,
+   "text": "Did I give you the handout already?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 37,
+   "start": 91.466,
+   "end": 93.996,
+   "text": "If you could ask the poet one thing, what would it be?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 38,
+   "start": 99.658,
+   "end": 100.78,
+   "text": "Ask if it was a true story.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 39,
+   "start": 101.482,
+   "end": 102.348,
+   "text": "Whatever you ask",
+   "speaker": "unknown"
+  },
+  {
+   "id": 40,
+   "start": 102.73,
+   "end": 104.62,
+   "text": "Make it something the poem doesn't answer.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 41,
+   "start": 105.578,
+   "end": 107.404,
+   "text": "Do you like this poem more than the last one?",
+   "speaker": "unknown"
+  },
+  {
+   "id": 42,
+   "start": 108.906,
+   "end": 109.164,
+   "text": "Yes, yes, yes.",
+   "speaker": "unknown"
+  },
+  {
+   "id": 43,
+   "start": 109.578,
+   "end": 111.02,
+   "text": "It's easier to picture",
+   "speaker": "unknown"
+  },
+  {
+   "id": 44,
+   "start": 111.594,
+   "end": 111.948,
+   "text": "Got it",
+   "speaker": "unknown"
+  },
+  {
+   "id": 45,
+   "start": 112.458,
+   "end": 115.724,
+   "text": "Write your own six lines tonight and don't worry about rhymes.",
+   "speaker": "unknown"
+  }
+ ],
+ "summary": {
+  "durationSec": 116.75,
+  "questions": [
+   {
+    "id": 5,
+    "text": "What picture did you see in your head?",
+    "askedAt": 13.132,
+    "waited": 4.19,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 7,
+    "text": "Which words made you see that?",
+    "askedAt": 20.588,
+    "waited": 1.086,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 9,
+    "text": "Does this poem rhyme?",
+    "askedAt": 24.588,
+    "waited": 0.798,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 11,
+    "text": "So what makes it a poem?",
+    "askedAt": 27.436,
+    "waited": 4.926,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 16,
+    "text": "Who do you think the speaker is?",
+    "askedAt": 42.796,
+    "waited": 1.086,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 19,
+    "text": "He sounds like he misses it, doesn't he?",
+    "askedAt": 51.116,
+    "waited": 0.67,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 20,
+    "text": "Yo, what?",
+    "askedAt": 52.3,
+    "waited": 0.638,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 23,
+    "text": "Why did the poet repeat it three times?",
+    "askedAt": 61.004,
+    "waited": 3.038,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 26,
+    "text": "What's another word that sounds like what it means?",
+    "askedAt": 71.628,
+    "waited": 1.31,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 28,
+    "text": "Any others?",
+    "askedAt": 74.444,
+    "waited": 0.702,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 30,
+    "text": "Is hiccup one of them?",
+    "askedAt": 77.516,
+    "waited": 0.862,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 33,
+    "text": "Is a language fun?",
+    "askedAt": 82.38,
+    "waited": 0.446,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 34,
+    "text": "How does the last line change the mood?",
+    "askedAt": 84.492,
+    "waited": 2.686,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 37,
+    "text": "If you could ask the poet one thing, what would it be?",
+    "askedAt": 93.996,
+    "waited": 5.662,
+    "endedBy": "unknown"
+   },
+   {
+    "id": 41,
+    "text": "Do you like this poem more than the last one?",
+    "askedAt": 107.404,
+    "waited": 1.502,
+    "endedBy": "unknown"
+   }
+  ],
+  "medianWait": 1.086,
+  "heldShare": 0.26666666666666666,
+  "target": 3
+ }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class screen · Budd</title>
+<meta name="description" content="Put this tab on the class screen. Budd hears your questions and holds the quiet after each one.">
+<meta name="darkreader-lock"><meta name="color-scheme" content="only dark"><meta name="theme-color" content="#571019">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/f/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/site/app.css">
+</head>
+<body data-view="start">
+<header class="top"><a class="logo" href="./index.html" aria-label="Budd, front page">Budd</a><p class="mode" aria-live="polite"></p><div class="tools"><button class="q" id="speed" hidden>Twice as fast</button><button class="q" id="full">Full screen</button><button class="q strong" id="end">End the lesson</button></div></header>
+
+<main class="start view">
+  <div class="go">
+    <h1>Put this tab on the class screen.</h1>
+    <p class="lead">Then teach as you always do. When you ask something, Budd holds the quiet for everybody to see.</p>
+    <div class="ways">
+      <button class="b" id="mic">Start listening</button>
+      <p>Uses this laptop’s microphone. The first time it downloads about 40 MB, then the browser keeps it.</p>
+    </div>
+    <div class="ways line"><h2>No class around? Watch a sample.</h2><div class="chips" id="samples"></div><p>Scripted lessons with computer voices, shown as Budd heard them. No microphone and no download.</p></div>
+    <div class="ways line"><label class="file">Use a recording from this device<input type="file" id="file" accept="audio/*,video/*"></label></div>
+  </div>
+  <aside>
+    <div class="swing still" aria-hidden="true"><img src="/img/bell-0.34.webp" alt=""><img src="/img/bell-0.17.webp" alt=""><img class="on" src="/img/bell0.webp" alt=""><img src="/img/bell0.17.webp" alt=""><img src="/img/bell0.34.webp" alt=""></div>
+    <fieldset><legend class="hide">Settings</legend>
+      <div class="set"><span id="h">Hold for</span><div class="step" role="group" aria-labelledby="h"><button id="less" aria-label="Half a second less">−</button><output id="target" class="num">3.0 s</output><button id="more" aria-label="Half a second more">+</button></div></div>
+      <label class="set"><span>Show my words on the screen</span><input type="checkbox" id="words" checked></label>
+      <label class="set"><span>Let the bell be heard</span><input type="checkbox" id="sound"></label>
+    </fieldset>
+  </aside>
+</main>
+
+<main class="load view"><h1>Getting ready to listen.</h1><p class="lead" id="loaded">Starting the speech model.</p><div class="track"><i></i></div><button class="b o" id="cancel">Cancel</button></main>
+
+<main class="live view" data-phase="idle">
+  <p class="ques" aria-live="polite"></p>
+  <div class="sec num"><b>0.0</b><span></span></div>
+  <div class="swing" id="bell" aria-hidden="true"><img src="/img/bell-0.34.webp" alt=""><img src="/img/bell-0.17.webp" alt=""><img class="on" src="/img/bell0.webp" alt=""><img src="/img/bell0.17.webp" alt=""><img src="/img/bell0.34.webp" alt=""></div>
+  <p class="heard"></p>
+  <div class="fix"><button class="q" id="was"><kbd>Q</kbd> That was a question</button><button class="q" id="not"><kbd>X</kbd> Not a question</button></div>
+  <div class="track"><i></i></div>
+</main>
+
+<main class="report view">
+  <div class="head"><div><p class="src" id="which"></p><h1 id="told"></h1></div><p class="lead" id="counts"></p></div>
+  <table class="list"><thead><tr><th class="at">Time</th><th class="tx">Question</th><th class="bar"><span id="mark">3 s</span></th><th class="w">Waited</th></tr></thead><tbody></tbody></table>
+  <div class="sum"><p class="src">Kept in this tab only. Close it and the list is gone.</p><div class="two"><button class="b o" id="copy">Copy as text</button><button class="b o" id="save">Save as a file</button><button class="b" id="again">Start another lesson</button></div></div>
+</main>
+
+<main class="fail view"><h1 id="broke"></h1><p class="lead" id="help"></p><div class="two"><button class="b" id="retry">Try again</button><button class="b o" id="instead">Watch a sample instead</button></div></main>
+<script type="module" src="/src/site/app.ts"></script>
+</body>
+</html>

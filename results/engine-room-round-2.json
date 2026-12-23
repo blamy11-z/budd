@@ -1,0 +1,42 @@
+{
+  "round": 2,
+  "what": "The only run on this part of the lecture before anybody saw its errors. Rules as frozen in eval/frozen-round-2.json.",
+  "synthetic": false,
+  "recording": "MIT OpenCourseWare 5.95J, lecture 6, CC BY-NC-SA 3.0",
+  "minutes": 15.9,
+  "markedBy": "AI model, from the published transcript, without listening",
+  "protocol": "eval/PROTOCOL-ROOM.md",
+  "caveat": "One lecturer and a room of adults. Not a school class.",
+  "found": {
+    "asked": 23,
+    "withHold": 9
+  },
+  "holds": {
+    "all": 30,
+    "asked": 9,
+    "check": 1,
+    "self": 10,
+    "none": 10
+  },
+  "holdsNobodyWasAskedFor": {
+    "count": 21,
+    "underOneSecond": 13,
+    "medianSeconds": 0.7
+  },
+  "missed": [
+    "who wants to speak first",
+    "a student's name",
+    "which choice the student likes",
+    "why the student rejects choice A",
+    "a second fault in choice A",
+    "comments on choice B",
+    "comments on choice C",
+    "nobody for A",
+    "vote for B",
+    "pitch of the second block",
+    "vote for higher",
+    "run the experiment, again",
+    "calls on a raised hand",
+    "asks a student to explain"
+  ]
+}

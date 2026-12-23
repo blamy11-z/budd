@@ -1,0 +1,377 @@
+{
+ "lesson": "history-1",
+ "synthetic": true,
+ "teacherVoice": "en-US-AriaNeural",
+ "durationSec": 130.91,
+ "lines": [
+  {
+   "start": 1.5,
+   "end": 4.14,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Yesterday we talked about the French and Indian War."
+  },
+  {
+   "start": 4.84,
+   "end": 6.04,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Everybody remember that?"
+  },
+  {
+   "start": 6.54,
+   "end": 7.5,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Who won that war?"
+  },
+  {
+   "start": 8.5,
+   "end": 9.47,
+   "gap": 0.6,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "The British did."
+  },
+  {
+   "start": 10.07,
+   "end": 12.13,
+   "gap": 2.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Why was winning so expensive for Britain?"
+  },
+  {
+   "start": 15.03,
+   "end": 17.44,
+   "gap": 0.8,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "They had to pay soldiers across the ocean."
+  },
+  {
+   "start": 18.24,
+   "end": 23.22,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Exactly. When a government runs out of money, it looks for new taxes."
+  },
+  {
+   "start": 23.72,
+   "end": 25.63,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What was the first tax we read about?"
+  },
+  {
+   "start": 26.33,
+   "end": 27.05,
+   "gap": 0.6,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "The Stamp Act."
+  },
+  {
+   "start": 27.65,
+   "end": 29.89,
+   "gap": 1.3,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Can you take your feet off the chair, please?"
+  },
+  {
+   "start": 31.19,
+   "end": 35.66,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "The Stamp Act put a tax on newspapers, letters, and even playing cards."
+  },
+  {
+   "start": 36.46,
+   "end": 39.58,
+   "gap": 4.5,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "If you were a printer in Boston, how would you feel about that?"
+  },
+  {
+   "start": 44.08,
+   "end": 45.58,
+   "gap": 0.7,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "I would be really angry."
+  },
+  {
+   "start": 46.28,
+   "end": 47.59,
+   "gap": 0.3,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Angry enough to do what?"
+  },
+  {
+   "start": 47.89,
+   "end": 49.84,
+   "gap": 1.0,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Stop buying things from Britain."
+  },
+  {
+   "start": 50.84,
+   "end": 52.8,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Which is exactly what many of them did."
+  },
+  {
+   "start": 53.4,
+   "end": 54.29,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Who would have guessed?"
+  },
+  {
+   "start": 55.19,
+   "end": 58.4,
+   "gap": 1.4,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What do we call it when people refuse to buy something in protest?"
+  },
+  {
+   "start": 59.8,
+   "end": 60.41,
+   "gap": 0.5,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "A boycott."
+  },
+  {
+   "start": 60.91,
+   "end": 62.3,
+   "gap": 0.7,
+   "who": "S3",
+   "kind": "q",
+   "question": false,
+   "text": "Is that going to be on the test?"
+  },
+  {
+   "start": 63.0,
+   "end": 63.86,
+   "gap": 0.4,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "What do you think?"
+  },
+  {
+   "start": 64.26,
+   "end": 66.34,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Everything on the board could be on the test."
+  },
+  {
+   "start": 67.44,
+   "end": 69.99,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Was the tax on tea higher than the tax on paper?"
+  },
+  {
+   "start": 70.89,
+   "end": 71.59,
+   "gap": 0.6,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "I'm not sure."
+  },
+  {
+   "start": 72.19,
+   "end": 75.84,
+   "gap": 0.8,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "That's fair. Look at the chart on page forty two."
+  },
+  {
+   "start": 76.64,
+   "end": 78.26,
+   "gap": 1.7,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Does everyone have the book open?"
+  },
+  {
+   "start": 79.96,
+   "end": 81.77,
+   "gap": 6.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "What surprises you about this chart?"
+  },
+  {
+   "start": 87.77,
+   "end": 90.26,
+   "gap": 0.7,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "The tax on tea was actually pretty small."
+  },
+  {
+   "start": 90.96,
+   "end": 93.04,
+   "gap": 3.4,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "So why did they throw the tea into the harbor?"
+  },
+  {
+   "start": 96.44,
+   "end": 98.1,
+   "gap": 0.8,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "It was about not having a vote."
+  },
+  {
+   "start": 98.9,
+   "end": 101.03,
+   "gap": 0.6,
+   "who": "teacher",
+   "kind": "g",
+   "question": true,
+   "text": "They had no one in Parliament, did they?"
+  },
+  {
+   "start": 101.63,
+   "end": 102.03,
+   "gap": 0.5,
+   "who": "S3",
+   "kind": "s",
+   "question": false,
+   "text": "No."
+  },
+  {
+   "start": 102.53,
+   "end": 106.66,
+   "gap": 0.9,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "No taxation without representation. Write that down."
+  },
+  {
+   "start": 107.56,
+   "end": 109.79,
+   "gap": 1.1,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Can someone put that phrase in their own words?"
+  },
+  {
+   "start": 110.89,
+   "end": 113.14,
+   "gap": 0.6,
+   "who": "S2",
+   "kind": "s",
+   "question": false,
+   "text": "You can't tax us if we don't get a say."
+  },
+  {
+   "start": 113.74,
+   "end": 115.53,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "m",
+   "question": false,
+   "text": "Could you speak up a little, Jordan?"
+  },
+  {
+   "start": 116.53,
+   "end": 119.74,
+   "gap": 0.7,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "How you explain it matters less than whether the idea is clear."
+  },
+  {
+   "start": 120.44,
+   "end": 122.77,
+   "gap": 2.0,
+   "who": "teacher",
+   "kind": "q",
+   "question": true,
+   "text": "Do you think the colonists were being fair to the king?"
+  },
+  {
+   "start": 124.77,
+   "end": 125.86,
+   "gap": 0.8,
+   "who": "S1",
+   "kind": "s",
+   "question": false,
+   "text": "Not completely."
+  },
+  {
+   "start": 126.66,
+   "end": 127.14,
+   "gap": 0.5,
+   "who": "teacher",
+   "kind": "r",
+   "question": false,
+   "text": "Okay?"
+  },
+  {
+   "start": 127.64,
+   "end": 129.91,
+   "gap": 1.0,
+   "who": "teacher",
+   "kind": "s",
+   "question": false,
+   "text": "Tomorrow we will read a letter from a loyalist."
+  }
+ ]
+}

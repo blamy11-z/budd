@@ -1,0 +1,43 @@
+# States of matter, grade 6. Fictional class.
+teacher: en-US-GuyNeural
+Ts 0.5 | All right, let's get started with the ice experiment.
+Tm 1.0 | Can everybody see the table?
+Ts 0.8 | I have a glass of water and three cubes of ice.
+Tq 0.8 | What do you think will happen to the water level when the ice melts?
+S1s 0.6 | It will go up.
+Tq 4.2 | Why do you think it will go up?
+S1s 0.7 | Because there is more water in the glass.
+Tq 1.0 | Does anyone have a different prediction?
+S2s 0.5 | I think it stays the same.
+Ts 0.9 | Interesting. If we watch closely, we can find out who is right.
+Tq 0.6 | What state of matter is the ice right now?
+S3s 0.4 | Solid.
+Tr 0.3 | Solid, okay?
+Ts 0.7 | How the particles move depends on the temperature.
+Tq 3.3 | How are the particles in a solid different from the particles in a gas?
+S2s 0.6 | They are packed close together in a solid.
+Tg 1.2 | And they still vibrate, don't they?
+S3s 0.5 | A little bit.
+Tm 1.1 | Emily, can you turn off the lights?
+Ts 0.6 | Write your prediction in your notebook before we go on.
+S2q 1.2 | Do we have to write a full sentence?
+Ts 0.8 | Yes, one full sentence is enough.
+Tq 1.5 | Is steam a liquid or a gas?
+S1s 0.7 | It's a gas.
+Tr 0.5 | You know what?
+Ts 0.9 | The ice has almost disappeared while we were talking.
+Tq 5.9 | What does that tell us about the temperature of this room?
+S3s 0.8 | It must be warmer than freezing.
+Tq 0.4 | And freezing is how many degrees Fahrenheit?
+S2s 0.5 | Thirty two.
+Tm 0.9 | Did you all bring your lab goggles?
+S1s 0.6 | Mine are in my locker.
+Tq 2.2 | Where did the energy to melt the ice come from?
+S3s 0.7 | From the air around it.
+Ts 1.1 | What a great observation.
+Tq 1.2 | Did the water level change?
+S2s 0.4 | No, it stayed the same.
+Tq 3.8 | How could we explain that to a fourth grader?
+S1s 0.9 | Floating ice already pushes the water up.
+Tr 0.7 | Any questions?
+Ts 1.0 | Please leave your glasses on the back table.

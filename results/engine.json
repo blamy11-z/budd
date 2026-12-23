@@ -1,0 +1,329 @@
+{
+  "round": 3,
+  "openedBefore": "The held-out lessons were opened in round 1 (results/engine-round-1.json) and their errors were read. The numbers here show the current rules on the same lessons. They are not a fresh test.",
+  "synthetic": true,
+  "note": "All audio here is generated speech with generated noise. The lessons are fictional. No real classroom was recorded. The scripts and the question rules have the same author, so expect lower numbers in a real room: results/engine-room-round-2.json.",
+  "protocol": "eval/PROTOCOL.md",
+  "reproduce": [
+    "pip install edge-tts numpy",
+    "npm install",
+    "python eval/synth.py voice",
+    "python eval/synth.py mix",
+    "node eval/run.ts moonshine-tiny math-1,science-1,history-1,reading-1",
+    "node eval/run.ts moonshine-tiny math-2,science-2,history-2,reading-2 --held-out",
+    "node eval/speed.ts moonshine-tiny wasm",
+    "node eval/live.ts moonshine-tiny wasm math-2 snr20 --held-out",
+    "node eval/report.ts"
+  ],
+  "conditions": {
+    "clean": "no noise",
+    "snr20": "pink noise and babble 20 dB below the teacher",
+    "snr10": "the same, 10 dB below the teacher",
+    "students": "6 dB quieter than the teacher in every condition"
+  },
+  "audio": {
+    "tune": {
+      "lessons": [
+        "math-1",
+        "science-1",
+        "history-1",
+        "reading-1"
+      ],
+      "minutesPerCondition": 8.3,
+      "teacherQuestions": 48,
+      "teacherOtherLines": 60,
+      "studentLines": 55
+    },
+    "heldOut": {
+      "lessons": [
+        "math-2",
+        "science-2",
+        "history-2",
+        "reading-2"
+      ],
+      "minutesPerCondition": 7.9,
+      "teacherQuestions": 50,
+      "teacherOtherLines": 54,
+      "studentLines": 56
+    }
+  },
+  "model": {
+    "chosen": "moonshine-tiny",
+    "weights": "onnx-community/moonshine-tiny-ONNX",
+    "rule": "eval/PROTOCOL.md, \"Model choice rule\"",
+    "compared": [
+      {
+        "model": "moonshine-tiny",
+        "downloadMB": 28,
+        "tune": {
+          "precision": {
+            "value": 0.9658,
+            "matched": 141,
+            "detected": 146
+          },
+          "recall": {
+            "value": 0.9792,
+            "matched": 141,
+            "teacherQuestions": 144
+          },
+          "f1": 0.9724,
+          "falseHolds": {
+            "teacher rhetorical or check-in": 3,
+            "student question": 2
+          },
+          "waitErrorMs": {
+            "questions": 141,
+            "median": 38,
+            "p90": 218,
+            "max": 1146
+          }
+        },
+        "transcribeOneUtterance": {
+          "wasm": {
+            "utterances": 41,
+            "medianMs": 293,
+            "p90Ms": 423
+          },
+          "webgpu": {
+            "utterances": 41,
+            "medianMs": 614,
+            "p90Ms": 913
+          }
+        }
+      },
+      {
+        "model": "moonshine-base",
+        "downloadMB": 63,
+        "tune": {
+          "precision": {
+            "value": 0.965,
+            "matched": 138,
+            "detected": 143
+          },
+          "recall": {
+            "value": 0.9583,
+            "matched": 138,
+            "teacherQuestions": 144
+          },
+          "f1": 0.9617,
+          "falseHolds": {
+            "teacher managerial": 1,
+            "teacher statement": 1,
+            "teacher rhetorical or check-in": 3
+          },
+          "waitErrorMs": {
+            "questions": 138,
+            "median": 58,
+            "p90": 278,
+            "max": 1106
+          }
+        },
+        "transcribeOneUtterance": {
+          "wasm": {
+            "utterances": 41,
+            "medianMs": 627,
+            "p90Ms": 1059
+          },
+          "webgpu": {
+            "utterances": 41,
+            "medianMs": 1140,
+            "p90Ms": 2039
+          }
+        }
+      },
+      {
+        "model": "whisper-tiny.en",
+        "downloadMB": 41,
+        "tune": "not measured: no cached run for whisper-tiny.en history-1 snr20",
+        "transcribeOneUtterance": {
+          "wasm": {
+            "utterances": 41,
+            "medianMs": 3383,
+            "p90Ms": 3751
+          },
+          "webgpu": {
+            "utterances": 41,
+            "medianMs": 1003,
+            "p90Ms": 1163
+          }
+        }
+      },
+      {
+        "model": "whisper-base.en",
+        "downloadMB": 77,
+        "tune": "not measured: no cached run for whisper-base.en math-1 clean",
+        "transcribeOneUtterance": {
+          "wasm": {
+            "utterances": 41,
+            "medianMs": 7390,
+            "p90Ms": 11520
+          },
+          "webgpu": {
+            "utterances": 41,
+            "medianMs": 1591,
+            "p90Ms": 1872
+          }
+        }
+      }
+    ]
+  },
+  "detector": {
+    "weights": "onnx-community/silero-vad",
+    "thresholds": {
+      "on": 0.9,
+      "off": 0.8,
+      "low": 0.5,
+      "aboveRoom": 12,
+      "confirm": 3,
+      "hint": 3,
+      "close": 8,
+      "startShift": 0.01,
+      "endShift": -0.02,
+      "pad": 0.15,
+      "longest": 24
+    }
+  },
+  "heldOut": {
+    "what": "Shipped pipeline and 8-bit weights, run in Node on the processor.",
+    "all": {
+      "precision": {
+        "value": 0.8616,
+        "matched": 137,
+        "detected": 159
+      },
+      "recall": {
+        "value": 0.9133,
+        "matched": 137,
+        "teacherQuestions": 150
+      },
+      "f1": 0.8867,
+      "falseHolds": {
+        "student statement": 2,
+        "student question": 7,
+        "teacher rhetorical or check-in": 7,
+        "teacher statement": 2,
+        "teacher managerial": 4
+      },
+      "waitErrorMs": {
+        "questions": 137,
+        "median": 30,
+        "p90": 261,
+        "max": 1122
+      }
+    },
+    "byCondition": {
+      "clean": {
+        "precision": {
+          "value": 0.8393,
+          "matched": 47,
+          "detected": 56
+        },
+        "recall": {
+          "value": 0.94,
+          "matched": 47,
+          "teacherQuestions": 50
+        },
+        "f1": 0.8868,
+        "falseHolds": {
+          "student statement": 1,
+          "student question": 3,
+          "teacher statement": 1,
+          "teacher managerial": 2,
+          "teacher rhetorical or check-in": 2
+        },
+        "waitErrorMs": {
+          "questions": 47,
+          "median": 14,
+          "p90": 54,
+          "max": 706
+        }
+      },
+      "snr20": {
+        "precision": {
+          "value": 0.8679,
+          "matched": 46,
+          "detected": 53
+        },
+        "recall": {
+          "value": 0.92,
+          "matched": 46,
+          "teacherQuestions": 50
+        },
+        "f1": 0.8932,
+        "falseHolds": {
+          "student question": 3,
+          "teacher managerial": 1,
+          "teacher rhetorical or check-in": 2,
+          "student statement": 1
+        },
+        "waitErrorMs": {
+          "questions": 46,
+          "median": 32,
+          "p90": 214,
+          "max": 706
+        }
+      },
+      "snr10": {
+        "precision": {
+          "value": 0.88,
+          "matched": 44,
+          "detected": 50
+        },
+        "recall": {
+          "value": 0.88,
+          "matched": 44,
+          "teacherQuestions": 50
+        },
+        "f1": 0.88,
+        "falseHolds": {
+          "student question": 1,
+          "teacher rhetorical or check-in": 3,
+          "teacher managerial": 1,
+          "teacher statement": 1
+        },
+        "waitErrorMs": {
+          "questions": 44,
+          "median": 128,
+          "p90": 512,
+          "max": 1122
+        }
+      }
+    }
+  },
+  "decisionLatency": {
+    "what": "Held-out lessons played in real time through the shipped file source in Chrome on a laptop. From the true end of the question to the decision that it was a question, for every recognised question. Busy means other programs used half of the processor or more just before the run.",
+    "target": "well under 1000 ms",
+    "wasm, quiet computer": "not measured",
+    "wasm, busy computer": {
+      "teacherQuestionsPlayed": 18,
+      "recognised": 16,
+      "medianMs": 761,
+      "p90Ms": 1182,
+      "maxMs": 1286,
+      "under1s": 13,
+      "holdShown": 15,
+      "recognisedButSomeoneSpokeFirst": 1,
+      "runs": [
+        "history-2 snr20, 7 to 52 s, computer 100% busy before the run",
+        "reading-2 snr20, 11 to 56 s, computer 99% busy before the run",
+        "science-2 snr20, 1 to 46 s, computer 99% busy before the run"
+      ]
+    },
+    "webgpu, quiet computer": "not measured",
+    "webgpu, busy computer": {
+      "teacherQuestionsPlayed": 12,
+      "recognised": 11,
+      "medianMs": 2189,
+      "p90Ms": 7694,
+      "maxMs": 7718,
+      "under1s": 1,
+      "holdShown": 4,
+      "recognisedButSomeoneSpokeFirst": 7,
+      "runs": [
+        "history-2 snr20, 7 to 52 s, computer 100% busy before the run",
+        "math-2 snr20, 9 to 54 s, computer 100% busy before the run"
+      ]
+    }
+  },
+  "speaker": "Not told apart. Every speaker is \"unknown\", so a student question can start a hold."
+}
