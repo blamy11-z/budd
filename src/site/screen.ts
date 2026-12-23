@@ -32,6 +32,7 @@ export class ClassScreen {
 
   private set(question: string, seconds: string, words: string): void {
     this.el.querySelector('h3')!.textContent = question
+    this.el.classList.toggle('long', question.length > 56)
     this.el.querySelector('b')!.textContent = seconds
     this.el.querySelector('span')!.textContent = words
   }

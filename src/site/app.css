@@ -55,7 +55,7 @@ input[type=checkbox]:checked{background:var(--foil);box-shadow:inset 0 0 0 1.500
 @media(max-width:1240px){.heard{left:0;right:0;top:0;bottom:auto;transform:none;max-width:none;border-radius:0;padding:9px var(--gutter);text-align:left}.ques{width:62%;top:66px}}
 @media(max-width:1100px) and (min-width:761px){.set{padding-left:14px;gap:8px}.set>span{white-space:nowrap}.step button{width:34px}.step output{width:58px}[data-view=start] .start{grid-template-columns:minmax(0,580px) minmax(0,1fr);gap:28px}}
 @media(max-height:790px) and (min-width:761px){.start .lead{margin:14px 0 20px}.first p,.sample p{font-size:15px}fieldset{margin-top:20px}.set{min-height:48px}.sample{margin-top:20px;padding-top:16px}.sample h2{font-size:24px}.start .chips{margin:12px 0 10px}[data-view=start] .start{padding-block:22px}}
-@media(max-width:1000px){.head{grid-template-columns:1fr}.ques{width:88%}.fix .q{font-size:15px}}
+@media(max-width:1000px){.cell{flex-direction:column;align-items:flex-start;gap:0}.cell button{margin-left:-8px;min-height:32px}.head{grid-template-columns:1fr}.ques{width:88%}.fix .q{font-size:15px}}
 @media(max-width:760px){
   [data-view=start] .start{grid-template-columns:minmax(0,1fr);padding-top:26px}.first{flex-direction:column;align-items:stretch;gap:12px}.start .b{width:100%}fieldset{grid-template-columns:1fr}#try{width:min(86%,330px)}h1,.start h1{font-size:46px;white-space:normal}
   .top{gap:12px;min-height:62px}.logo{font-size:28px}[data-view=live] .mode{font-size:0}.q{white-space:nowrap}.tools{gap:6px}.q{padding:0 11px;font-size:14px}#full{display:none}

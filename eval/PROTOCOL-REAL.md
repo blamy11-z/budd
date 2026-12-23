@@ -13,7 +13,7 @@ room, a chalkboard and people talking over each other. It does not show how it d
 
 ## Reference
 
-No person marked this recording. The reference was made by the author of the engine, an AI model, from the
+No person marked this recording. The reference was made by an AI model that had also worked on the rules of the engine, from the
 published transcript and the sound level, without listening. Treat it as a rough check.
 
 Labels come from reading the transcript. Two sets, both fixed before the run:
