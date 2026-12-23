@@ -38,10 +38,33 @@ let clears = 0
 /** A count of the questions so far, the only thing on a dark screen. */
 const tally = $('.tally')
 
+function write(words: string, long: boolean): void {
+  ques.textContent = words
+  ques.classList.toggle('long', long)
+  ques.classList.remove('new')
+  void ques.offsetWidth
+  ques.classList.add('new')
+}
+
+/**
+ * The engine speaks about thirty times a second. Between two of its words the screen counts on by itself,
+ * so the line at the bottom moves without steps.
+ */
+let count: { held: number; at: number; target: number } | null = null
+let drawing = 0
+function draw(): void {
+  drawing = 0
+  if (!count) return
+  const held = count.held + ((performance.now() - count.at) / 1000) * (source.kind === 'sample' ? pace : 1)
+  seconds.textContent = held.toFixed(1)
+  line.style.transform = `scaleX(${Math.min(1, held / count.target)})`
+  drawing = requestAnimationFrame(draw)
+}
+
 function phase(name: 'idle' | 'holding' | 'open' | 'held' | 'short'): void {
   if (live.dataset.phase === name) return
   live.dataset.phase = name
-  if (name === 'idle') { ques.textContent = 'Listening for the next question.'; ques.classList.remove('long'); bell.still() }
+  if (name === 'idle') { write('Listening for the next question.', false); bell.still() }
 }
 
 function render(state: LiveState): void {
@@ -56,11 +79,10 @@ function render(state: LiveState): void {
     if (q.id !== shown) {
       shown = q.id
       const words = settings.words && q.text ? q.text.replace(/^"+|"+$/g, '') : 'Think about it.'
-      ques.classList.toggle('long', words.length > 38)
-      ques.textContent = words
+      write(words, words.length > 38)
     }
-    seconds.textContent = state.heldFor.toFixed(1)
-    line.style.transform = `scaleX(${Math.min(1, state.heldFor / state.target)})`
+    count = { held: state.heldFor, at: performance.now(), target: state.target }
+    if (!drawing) draw()
     if (state.phase === 'open') {
       under.textContent = 'Hands up, please.'
       if (!rung.has(q.id)) { rung.add(q.id); bell.ring(); if (settings.sound && !settings.dark) ding(1.6) }
@@ -71,11 +93,13 @@ function render(state: LiveState): void {
     }
     return
   }
+  count = null
   if (shown === null) return
   const ended = listening?.engine.summary().questions.find((e) => e.id === shown)
   shown = null
   if (!ended || ended.waited === null) return phase('idle')
   const good = ended.waited >= state.target
+  line.style.transform = `scaleX(${Math.min(1, ended.waited / state.target)})`
   seconds.textContent = ended.waited.toFixed(1)
   under.textContent = good ? 'Answered in good time.' : 'Answered early.'
   phase(good ? 'held' : 'short')
@@ -95,6 +119,7 @@ async function enter(mode: string): Promise<void> {
   $('.mode').textContent = mode
   live.classList.toggle('dark', settings.dark)
   shown = null
+  count = null
   rung = new Set()
   clearTimeout(clears)
   live.dataset.phase = ''
@@ -276,6 +301,7 @@ $<HTMLInputElement>('#file').addEventListener('change', async (e) => {
   source = { kind: 'saved' }
   try { report(readLesson(await file.text().then((t) => { try { return JSON.parse(t) } catch { throw new Error('This file is not a saved lesson.') } }))) } catch (error) { broke(error) }
 })
+{ const bell = new Bell($('#try')); $('#try').addEventListener('click', () => { bell.ring(); ding() }) }
 $('#cancel').addEventListener('click', () => { run++; view('start') })
 end.addEventListener('click', async () => {
   if (!listening) return

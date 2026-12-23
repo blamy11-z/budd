@@ -1,55 +1,55 @@
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Degrees at `t` seconds after a push: a pendulum that loses its swing and stands exactly still at `end`. */
+export function swingAt(t: number, end: number, from = 0): number {
+  if (t >= end) return 0
+  const push = Math.min(1, t / 0.22), start = push * push * (3 - 2 * push), rest = 1 - (t / end) ** 3
+  return (11 * start * Math.sin(t * 7.4) * Math.exp(-t * 0.8) + from * Math.exp(-t * 7)) * rest
+}
+
 /**
- * Engravings of one bell, each at another moment of the swing. Only one is visible at a time.
- * With data-frames="9" the page holds only the bell at rest, name-4.webp, and the other eight are fetched after it.
+ * One engraving that hangs from the top of its handle. The browser plays the whole swing on its own, so it stays
+ * smooth while the page is busy. A bell with a clapper lets the clapper lag behind.
  */
 export class Bell {
-  private readonly pictures: HTMLImageElement[]
-  private readonly rest: number
-  private turn = 0
-  private readonly ready: Promise<boolean>
+  private readonly body: HTMLElement
+  private readonly clapper: HTMLElement | null
+  private playing: Animation[] = []
 
   constructor(box: Element) {
-    const rest = box.querySelector('img')!, count = Number((box as HTMLElement).dataset.frames ?? 0)
-    if (count) {
-      const middle = count >> 1
-      for (let i = 0; i < count; i++) {
-        if (i === middle) continue
-        const other = new Image()
-        other.alt = ''
-        other.src = rest.src.replace(`-${middle}.webp`, `-${i}.webp`)
-        i < middle ? rest.before(other) : box.append(other)
-      }
-    }
-    this.pictures = [...box.querySelectorAll('img')]
-    // Shown for a few hundredths of a second each, so they have to be ready before the first swing.
-    this.ready = Promise.all(this.pictures.map((p) => { p.loading = 'eager'; return p.decode() })).then(() => true, () => false)
-    this.rest = this.pictures.length >> 1
+    this.body = box.querySelector<HTMLElement>('.body')!
+    this.clapper = box.querySelector<HTMLElement>('.clapper')
   }
 
-  private show(k: number): void {
-    this.pictures.forEach((p, i) => p.classList.toggle('on', i === k))
+  private angle(): number {
+    const m = new DOMMatrixReadOnly(getComputedStyle(this.body).transform)
+    return (Math.atan2(m.b, m.a) * 180) / Math.PI
   }
 
+  private play(what: HTMLElement, at: (t: number) => number, seconds: number): void {
+    const steps = Math.round(seconds * 40)
+    const frames = Array.from({ length: steps + 1 }, (_, i) => ({ transform: `rotate(${at((i / steps) * seconds).toFixed(3)}deg)` }))
+    this.playing.push(what.animate(frames, { duration: seconds * 1000, easing: 'linear' }))
+  }
+
+  private stop(): number {
+    const now = this.playing.length ? this.angle() : 0
+    this.playing.forEach((a) => a.cancel())
+    this.playing = []
+    return now
+  }
+
+  /** Lets a running swing die out instead of cutting it off. */
   still(): void {
-    this.turn++
-    this.show(this.rest)
+    const now = this.stop()
+    if (!calm && Math.abs(now) > 0.05) this.play(this.body, (t) => now * (1 - t / 0.5) ** 2, 0.5)
   }
 
-  async ring(seconds = 2.8): Promise<void> {
-    const id = ++this.turn
-    if (calm || !(await this.ready) || id !== this.turn) return this.show(this.rest)
-    const began = performance.now()
-    const step = (now: number) => {
-      if (id !== this.turn) return
-      const t = Math.max(0, now - began) / 1000
-      if (t >= seconds) return this.show(this.rest)
-      const swing = Math.sin(t * 9.5) * Math.exp(-t * 1.25) * 1.25
-      this.show(Math.max(0, Math.min(this.pictures.length - 1, Math.round(this.rest * (1 + swing)))))
-      requestAnimationFrame(step)
-    }
-    step(began)
+  ring(seconds = 4): void {
+    const now = this.stop()
+    if (calm) return
+    this.play(this.body, (t) => swingAt(t, seconds, now), seconds)
+    if (this.clapper) this.play(this.clapper, (t) => -1.5 * swingAt(Math.max(0, t - 0.16), seconds - 0.16), seconds)
   }
 }
 

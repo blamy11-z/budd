@@ -15,24 +15,18 @@
 
 <main class="start view">
   <div class="go">
-    <h1>Put this tab on the class screen.</h1>
+    <h1>Put this tab on<br>the class screen.</h1>
     <p class="lead">Then teach as you always do. When you ask something, Budd holds the quiet for everybody to see.</p>
-    <div class="ways">
-      <button class="b" id="mic">Start listening</button>
-      <p>Uses this laptop’s microphone. The first time it downloads about 40 MB, then the browser keeps it.</p>
-    </div>
-    <div class="ways line"><h2>No class around? Watch a sample.</h2><div class="chips" id="samples"></div><p>Scripted lessons with computer voices, shown as Budd heard them. No microphone and no download.</p></div>
-    <div class="ways line"><label class="file">Use a recording or a saved lesson from this device<input type="file" id="file" accept="audio/*,video/*"></label></div>
-  </div>
-  <aside>
-    <div class="swing still" aria-hidden="true"><img class="on" src="/img/bell-4.webp" width="1200" height="1133" alt=""></div>
-    <fieldset><legend class="hide">Settings</legend>
-      <div class="set"><span id="h">Hold for</span><div class="step" role="group" aria-labelledby="h"><button id="less" aria-label="Half a second less">−</button><output id="target" class="num">3.0 s</output><button id="more" aria-label="Half a second more">+</button></div></div>
-      <label class="set"><span>Show my words on the screen</span><input type="checkbox" id="words" checked></label>
+    <div class="first"><button class="b" id="mic">Start listening</button><p>Uses this laptop’s microphone. The first time it downloads about 40 MB, then the browser keeps it.</p></div>
+    <fieldset><legend class="hide">Settings for this lesson</legend>
+      <div class="set" role="group" aria-labelledby="h"><span id="h">Hold the quiet for</span><div class="step"><button type="button" id="less" aria-label="Half a second less">−</button><output id="target" class="num">3.0 s</output><button type="button" id="more" aria-label="Half a second more">+</button></div></div>
+      <label class="set"><span>Show my words</span><input type="checkbox" id="words" checked></label>
       <label class="set"><span>Play the bell sound</span><input type="checkbox" id="sound"></label>
-      <label class="set"><span>Only count, keep the screen dark</span><input type="checkbox" id="dark"></label>
+      <label class="set"><span>Only count, dark screen</span><input type="checkbox" id="dark"></label>
     </fieldset>
-  </aside>
+    <div class="sample"><h2>No class around? Watch a sample.</h2><div class="chips" id="samples"></div><p>Scripted lessons with computer voices, as Budd heard them. Nothing to download. Or <label class="file">open a recording or a saved lesson<input type="file" id="file" accept="audio/*,video/*,.json"></label>.</p></div>
+  </div>
+  <button type="button" class="swing" id="try" aria-label="Ring the bell"><div class="body"><img src="/img/bell.webp" width="1200" height="1133" alt=""></div></button>
 </main>
 
 <main class="load view"><h1>Getting ready to listen.</h1><p class="lead" id="loaded">Starting the speech model.</p><div class="track"><i></i></div><button class="b o" id="cancel">Cancel</button></main>
@@ -40,7 +34,7 @@
 <main class="live view" data-phase="idle">
   <p class="ques" aria-live="polite"></p>
   <div class="sec num"><b>0.0</b><span></span></div>
-  <div class="swing" id="bell" data-frames="9" aria-hidden="true"><img class="on" src="/img/bell-4.webp" width="1200" height="1133" alt=""></div>
+  <div class="swing" id="bell" aria-hidden="true"><div class="body"><img src="/img/bell.webp" width="1200" height="1133" alt=""></div></div>
   <p class="heard"></p>
   <p class="tally"></p>
   <div class="fix"><button class="q" id="was"><kbd>Q</kbd> That was a question</button><button class="q" id="not"><kbd>X</kbd> Not a question</button></div>

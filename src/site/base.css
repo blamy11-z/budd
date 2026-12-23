@@ -26,10 +26,17 @@ h2{font-size:clamp(38px,4.4vw,68px);line-height:1;letter-spacing:-.04em}
 .foot{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-between;padding:26px var(--gutter) 30px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
 .foot p{max-width:46em}.foot nav{display:flex;gap:24px}
 [hidden]{display:none!important}
-.swing img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:opacity}.swing img.on{opacity:1}
+/* a bell hangs from the ball at the end of its handle */
+.swing .body{position:absolute;inset:0;transform-origin:50% 8%;will-change:transform}
+.swing img{position:absolute;inset:0;width:100%;height:100%}
+.mouth{position:absolute;inset:0;clip-path:ellipse(31.2% 14.7% at 50% 69.2%)}
+.clapper{transform-origin:49.7% 40%;will-change:transform}
+/* pages change into each other instead of blinking */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 .list{width:100%;border-collapse:collapse}.list th{font-weight:400;font-size:15px;color:var(--dim);text-align:left;padding:0 0 12px}.list th.tx{font:400 15px Fam;letter-spacing:0}.list td{border-top:1px solid var(--line);padding:9px 0;vertical-align:middle}
 .list .at{width:86px;color:var(--dim)}.list .tx{font:400 21px/1.25 News;letter-spacing:-.01em;padding-right:28px}.list .bar{width:40%;position:relative}.list .w{width:78px;text-align:right}
-.list .bar i{display:block;height:9px;width:calc(var(--w)*1%);background:#f4dfc48c;border-radius:1px}.list tr.ok .bar i{background:var(--ember)}.list tr.ok .w{color:var(--ember)}
+.list .bar i{display:block;height:9px;width:calc(var(--w)*1%);background:#f4dfc48c;border-radius:1px;transform-origin:left;transition:transform .9s var(--ease) calc(var(--i)*38ms)}.list.wait .bar i{transform:scaleX(0)}.list tr.ok .bar i{background:var(--ember)}.list tr.ok .w{color:var(--ember)}
 .list .bar:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--line-2)}
 .list th.bar span{position:absolute;z-index:1;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap}.list th.bar:after{display:none}
 @media(max-width:760px){

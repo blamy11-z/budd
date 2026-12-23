@@ -5,7 +5,7 @@ export const clock = (seconds: number): string => `${Math.floor(seconds / 60)}:$
 /** The list after a lesson. `target` sits in the middle of the bars, so a bar past the dashed line got its time. */
 export function fillList(body: HTMLTableSectionElement, questions: readonly QuestionEvent[], target: number, drop?: { gone: ReadonlySet<number>; toggle: (id: number) => void }): void {
   body.replaceChildren()
-  for (const q of questions) {
+  for (const [i, q] of questions.entries()) {
     const row = body.insertRow(), waited = q.waited, gone = drop?.gone.has(q.id) ?? false
     row.className = gone ? 'gone' : waited !== null && waited >= target ? 'ok' : ''
     const cell = (name: string, text: string) => {
@@ -25,6 +25,7 @@ export function fillList(body: HTMLTableSectionElement, questions: readonly Ques
       words.append(' ', b)
     }
     const bar = document.createElement('i')
+    bar.style.setProperty('--i', String(i))
     bar.style.setProperty('--w', String(Math.min(100, ((waited ?? 0) / (target * 2)) * 100)))
     cell('bar', '').append(bar)
     cell('w num', waited === null ? 'open' : `${waited.toFixed(1)} s`)
