@@ -3,13 +3,12 @@ import { classify, type LessonSummary, type QuestionRule, type RejectRule } from
 import { Bell, calm, ding } from './bell.ts'
 import { fillList } from './list.ts'
 import { ClassScreen } from './screen.ts'
-import { Waves } from './waves.ts'
 
 const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<T>(s)!
 
 // ---- first screen
 {
-  const bell = new Bell($('.bell')), waves = new Waves($<HTMLCanvasElement>('.waves'), $('.bell')), box = $('.t'), seconds = $('b', box), words = $('span', box)
+  const bell = new Bell($('.bell')), box = $('.t'), seconds = $('b', box), words = $('span', box)
   const asked = ['“Who would disagree?”', '“Why did she leave?”', '“What makes it fair?”']
   let turn = 0, next = 0
   const ask = (pressed: boolean) => {
@@ -23,7 +22,6 @@ const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = docume
       box.classList.remove('on')
       if (pressed) ding()
       bell.ring()
-      waves.ring()
     }
     if (calm) return end()
     const step = (now: number) => {
@@ -36,7 +34,7 @@ const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = docume
     step(began)
   }
   $('#ask').addEventListener('click', () => ask(true))
-  $('.bell').addEventListener('click', () => { bell.ring(); waves.ring(); ding() })
+  $('.bell').addEventListener('click', () => { bell.ring(); ding() })
   setTimeout(() => { if (!turn) ask(false) }, calm ? 0 : 1300)
 }
 

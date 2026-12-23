@@ -6,7 +6,7 @@
 <title>Budd</title>
 <meta name="description" content="Budd is a browser tab for the class screen. It hears a teacher's question end and keeps the room quiet for three seconds.">
 <meta name="darkreader-lock"><meta name="color-scheme" content="only dark"><meta name="theme-color" content="#571019">
-<meta property="og:title" content="Budd: don't ring yet, someone is still thinking"><meta property="og:description" content="A browser tab that hears a teacher's question end and keeps the class quiet for three seconds."><meta property="og:image" content="./og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Budd: don't ring yet, someone is still thinking"><meta property="og:description" content="A browser tab that hears a teacher's question end and keeps the class quiet for three seconds."><meta property="og:url" content="https://budd-bell.pages.dev/"><meta property="og:image" content="https://budd-bell.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/f/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +15,7 @@
 <body>
 <section class="hero">
   <header class="top"><nav aria-label="Page"><a href="#holds">How it holds</a><a href="#studies">The studies</a></nav><a class="logo" href="#">Budd</a><nav aria-label="Product"><a href="#hears">What it hears</a><a class="go" href="./app.html">Open Budd</a></nav></header>
-  <canvas class="waves" aria-hidden="true"></canvas>
-  <div class="bell swing" role="img" aria-label="An engraved school hand bell that stays still for three seconds and then rings"><div class="body"><img src="/img/bell-back.webp" width="600" height="566" alt=""><img src="/img/bell.webp" width="1200" height="1133" alt=""></div></div>
+  <div class="bell swing" role="img" aria-label="An engraved school hand bell that stays still for three seconds and then rings"><div class="body"><img src="/img/bell.webp" width="1200" height="1133" alt=""></div></div>
   <div class="l"><h1>Don’t ring yet.<br><em>Someone is still thinking.</em></h1></div>
   <div class="r"><p>Budd is a tab on the class screen. It hears your question end, keeps the room quiet for three seconds, and only then calls for an answer.</p><button class="b" id="ask">Ask, then listen</button><small>No sound is stored or sent.</small></div>
   <p class="t num" aria-live="polite"><b>0.0</b><span>“Who would disagree?”</span></p>
