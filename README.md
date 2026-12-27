@@ -4,6 +4,8 @@
 
 Budd is a browser tab for the class screen. It hears a teacher's question end, keeps the room quiet for three seconds, and only then calls for an answer. After the lesson it lists every question it heard and how long the class really had.
 
+Live: https://budd-bell.pages.dev (Chrome or Edge on a laptop for the microphone, nothing to install)
+
 ![The first screen of Budd: an engraved school bell on dark red](public/og.png)
 
 ## Why
